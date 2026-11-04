@@ -40,12 +40,6 @@
   --feil-myk: #FCE8E8;
   --obs: #8A5A00;
   --obs-myk: #FFF4D6;
-  /* Valget Kort / Liste: oransje, så det skiller seg fra resten av menyen. Hvit på #C2410C 5,2:1, #9A3412 på #FFEDD5 6,6:1 */
-  --oransje: #C2410C;
-  --oransje-tekst: #FFFFFF;
-  --oransje-dyp: #9A3412;
-  --oransje-myk: #FFEDD5;
-  --oransje-kant: #FDBA74;
   --avklares-bg: #FFF1A8;
   --avklares-tekst: #4D3D00;
   --fokus: #186F7B;
@@ -66,6 +60,15 @@
   --r-s: 8px;
   --r-m: 14px;
   --r-l: 22px;
+
+  /* Typeskalaen i hovedmenyen: fem størrelser og tre vekter. 700 = struktur (sidetittel, delene),
+     600 = elementer og etiketter (kort, tellere, knapper), 400 = tekst. Store bokstaver bare på
+     «Obligatoriske moduler» / «Valgfrie moduler» */
+  --t-tittel: 1.5rem;        /* 24 px sidetittel */
+  --t-overskrift: 1.125rem;  /* 18 px gruppenavn */
+  --t-kort: 1rem;            /* 16 px korttitler, fremdrift, knapper */
+  --t-brod: .9375rem;        /* 15 px ingress */
+  --t-liten: .8125rem;       /* 13 px etiketter, tellere, status, hjelpetekst */
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
@@ -97,11 +100,6 @@
     --feil-myk: #3A1B1C;
     --obs: #F2C766;
     --obs-myk: #33290F;
-    --oransje: #FB923C;
-    --oransje-tekst: #1F0E04;
-    --oransje-dyp: #FDBA74;
-    --oransje-myk: #3A2210;
-    --oransje-kant: #7C3A12;
     --avklares-bg: #5A4A00;
     --avklares-tekst: #FFF1A8;
     --fokus: #79E3E0;
@@ -705,45 +703,46 @@ button.signatur:hover { background: var(--mint-myk); }
 /* Tittelen øverst, avsnittene under hverandre i full bredde.
    R2-3: ingressen er fire korte linjer, så avsnittene står tett */
 .meny-hode { display: flex; flex-direction: column; gap: 6px; }
-.meny-tittel { font-size: 1.5rem; font-weight: 750; letter-spacing: -.015em; line-height: 1.25; outline: none; }
+.meny-tittel { font-size: var(--t-tittel); font-weight: 700; letter-spacing: -.015em; line-height: 1.25; outline: none; }
 
 /* Valget av utforming (Kort / Liste) ved siden av tittelen. Knappene er 44 px høye, men den negative
    margen gjør at raden ikke blir høyere enn tittelen, så kortmenyen fortsatt får plass uten å rulle */
 .meny-tittelrad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 56px; }
+/* Nøytral segmentkontroll: valgt del er en hvit flate med kant. Farge er spart til kortene og knappen videre */
 .utformingsvalg {
   display: inline-flex; gap: 2px; padding: 3px; margin-block: -7px;
-  background: var(--oransje-myk); border: 1px solid var(--oransje-kant); border-radius: 999px;
+  background: color-mix(in srgb, var(--blekk) 6%, var(--bunn)); border: 1px solid var(--linje); border-radius: 999px;
 }
 .utformingsvalg-knapp {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 11px;
-  border: 0; border-radius: 999px; background: transparent; color: var(--oransje-dyp);
-  font-size: .875rem; font-weight: 600; cursor: pointer;
+  border: 0; border-radius: 999px; background: transparent; color: var(--blekk-2);
+  font-size: var(--t-liten); font-weight: 600; cursor: pointer;
   transition: background-color .15s, color .15s;
 }
 .utformingsvalg-knapp .ikon { width: 17px; height: 17px; }
-.utformingsvalg-knapp:hover { background: color-mix(in srgb, var(--oransje) 14%, transparent); }
-.utformingsvalg-knapp[aria-pressed="true"] { background: var(--oransje); color: var(--oransje-tekst); box-shadow: 0 1px 2px rgba(15, 43, 47, .18); }
-.meny-ingress { display: grid; gap: 0; font-size: .9375rem; line-height: 1.45; color: var(--blekk-2); }
+.utformingsvalg-knapp:hover { color: var(--blekk); }
+.utformingsvalg-knapp[aria-pressed="true"] { background: var(--flate); color: var(--blekk); box-shadow: inset 0 0 0 1px var(--linje-sterk), 0 1px 2px rgba(15, 43, 47, .12); }
+.meny-ingress { display: grid; gap: 0; font-size: var(--t-brod); line-height: 1.45; color: var(--blekk-2); }
 .meny-ingress p { text-wrap: pretty; }
 
 /* R2-3: «Obligatoriske moduler» over del A–C og «Valgfrie moduler» over del D. Overskriften står
    på skillelinjen, så den første gruppen under den ikke trenger sin egen */
 .meny-del-tittel {
   padding-top: 10px; border-top: 1px solid var(--linje-sterk);
-  font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; color: var(--blekk-2);
+  font-size: var(--t-liten); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; color: var(--blekk-2);
 }
 .meny-del-tittel + .meny-gruppe { padding-top: 0; border-top: 0; }
 
 /* Gruppene: alltid åpne */
 .meny-gruppe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 12px; border-top: 1px solid var(--linje); }
 .gruppe-hode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.gruppe-tittel { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.gruppe-tittel { display: flex; align-items: center; gap: 10px; font-size: var(--t-overskrift); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
 .gruppe-nr {
   flex: none; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center;
-  background: var(--aksent); color: var(--aksent-tekst); font-size: .875rem; font-weight: 750; font-variant-numeric: tabular-nums;
+  background: var(--aksent); color: var(--aksent-tekst); font-size: var(--t-liten); font-weight: 700; font-variant-numeric: tabular-nums;
 }
-.gruppe-ingress { font-size: .875rem; color: var(--blekk-2); }
-.gruppe-teller { margin-left: auto; font-size: .8125rem; font-weight: 600; color: var(--blekk-2); white-space: nowrap; }
+.gruppe-ingress { font-size: var(--t-liten); color: var(--blekk-2); }
+.gruppe-teller { margin-left: auto; font-size: var(--t-liten); font-weight: 600; color: var(--blekk-2); white-space: nowrap; }
 .gruppe-teller[data-ferdig] { color: var(--ok); }
 @media (min-width: 1000px) {
   .meny-gruppe { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
@@ -754,7 +753,7 @@ button.signatur:hover { background: var(--mint-myk); }
   .gruppe-teller { grid-column: 2; grid-row: 1; margin-left: 0; }
   .gruppe-teller-ord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* Rykket inn under tittelen, forbi nummeret */
-  .gruppe-ingress { grid-column: 1 / -1; padding-left: 36px; font-size: .8125rem; line-height: 1.4; }
+  .gruppe-ingress { grid-column: 1 / -1; padding-left: 36px; line-height: 1.4; }
 }
 
 /* Modulkortene: hele kortet er én knapp. Merkelapp og status øverst, tittelen under */
@@ -767,25 +766,21 @@ button.signatur:hover { background: var(--mint-myk); }
   box-shadow: 0 1px 2px rgba(15, 43, 47, .05);
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
-.modulkort[data-farge] { padding-top: 14px; }
-.modulkort[data-farge]::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
-  background: var(--f); box-shadow: inset 0 -1px 0 rgba(0,0,0,.1);
-}
 .modulkort:hover { border-color: var(--aksent); box-shadow: var(--skygge); transform: translateY(-2px); }
 .modulkort:active { transform: none; }
 .modulkort:focus-visible { outline-offset: 3px; border-radius: var(--r-m); }
 .modulkort[data-anbefalt] { border-color: var(--aksent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 55%, transparent), var(--skygge); }
 /* R2-4 (Alternativ 1): fullført modul har lys grønn flate og grønn hake i sirkel øverst til høyre.
-   Appfargen øverst på case-kortet blir stående */
+   Kortene har ikke lenger appfargen øverst (for urolig med ni farger). Fargen står i casen (appmerket) og på QR-arket */
 .modulkort[data-status="ferdig"] { background: var(--ferdig-flate); border-color: var(--ferdig-kant); }
 .modulkort[data-status="ferdig"]:hover { border-color: var(--aksent); }
 
 .modulkort-topp { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; min-height: 20px; }
-.modulkort .eyebrow { font-size: .75rem; }
-.modulkort .merkelapp { padding: 1px 7px; font-size: .6875rem; }
-.modulkort-tittel { font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
-.modulkort-status { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 650; color: var(--blekk-2); white-space: nowrap; }
+/* «Case 1» i vanlig skrift og grått: tittelen under er det som skal leses */
+.modulkort .eyebrow { font-size: var(--t-liten); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--blekk-2); }
+.modulkort .merkelapp { padding: 0 7px; font-size: var(--t-liten); font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.modulkort-tittel { font-size: var(--t-kort); font-weight: 600; line-height: 1.3; }
+.modulkort-status { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-liten); font-weight: 600; color: var(--blekk-2); white-space: nowrap; }
 .modulkort-status[data-status="pabegynt"] { color: var(--aksent); }
 .modulkort-status .statusring { width: 13px; height: 13px; }
 /* Negativ marg: haken gjør ikke kortet høyere enn de andre, så menyen ikke vokser når kort blir fullført */
@@ -799,9 +794,9 @@ button.signatur:hover { background: var(--mint-myk); }
 }
 .meny-fremdrift[data-nylig], .meny-fremdrift[data-alle] { border-color: color-mix(in srgb, var(--ok) 45%, var(--linje)); background: linear-gradient(var(--ok-myk), var(--ok-myk)) padding-box; }
 .fremdrift-tekst { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.fremdrift-tekst h2 { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 700; line-height: 1.3; outline: none; }
+.fremdrift-tekst h2 { display: flex; align-items: center; gap: 8px; font-size: var(--t-kort); font-weight: 600; line-height: 1.3; outline: none; }
 .fremdrift-tekst h2 .ikon { color: var(--ok); width: 20px; height: 20px; stroke-width: 2.4; }
-.fremdrift-tekst p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: .8125rem; color: var(--blekk-2); }
+.fremdrift-tekst p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: var(--t-liten); color: var(--blekk-2); }
 .fremdrift-lagring { display: inline-flex; align-items: center; gap: 6px; }
 .fremdrift-tekst strong { color: var(--blekk); font-variant-numeric: tabular-nums; }
 /* Sporet krymper først, så en lang «Bra! Du har fullført …» og «Neste: …» står på én linje i 1280 px (økt 11) */
@@ -956,7 +951,6 @@ body:has(.intro[open]) { overflow: hidden; }
   .gruppe-ingress { line-height: 1.35; }
   .kortgrid { gap: 8px; }
   .modulkort { gap: 2px; padding-top: 7px; padding-bottom: 8px; }
-  .modulkort[data-farge] { padding-top: 11px; }
   .modulkort-topp { min-height: 18px; }
   .modulkort-tittel { line-height: 1.25; }
   .meny-fremdrift { margin-top: 0; padding-top: 6px; padding-bottom: 6px; }

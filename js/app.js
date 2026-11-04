@@ -809,7 +809,6 @@
   // Lavt kort: merkelapp og status øverst, tittelen under. Beskrivelsen (kortTekst) står inne i modulen.
   function modulkortHtml(i) {
     var m = MODULER[i], st = modulStatus(i);
-    var k = m.knapp && APPKNAPPER[m.knapp];
     var anbefalt = i === anbefaltNeste();
     var id = "mk-" + i;
     // Anbefalt neste vises med rammen rundt kortet og knappen i fremdriftslinjen
@@ -818,8 +817,9 @@
     var status = st.kode === "ikke" ? ""
       : '<span class="modulkort-status" data-status="' + st.kode + '" title="' + esc(st.tekst) + '" aria-hidden="true">' + merke + esc(st.kort) + "</span>";
 
+    // Appfargen vises ikke på kortet (urolig med ni farger i rutenettet). Den står i casen og på QR-arket
     return '<li><button class="modulkort" type="button" data-gaa="' + i + '" data-status="' + st.kode + '"' +
-      (k ? ' style="--f:' + k.farge + '" data-farge' : "") + (anbefalt ? " data-anbefalt" : "") +
+      (anbefalt ? " data-anbefalt" : "") +
       ' aria-labelledby="' + id + "-e " + id + "-t " + id + '-s">' +
       '<span class="modulkort-topp"><span class="eyebrow" id="' + id + '-e">' + esc(m.eyebrow) + "</span>" +
       (m.utkast ? '<span class="merkelapp">Utkast</span>' : "") + status + "</span>" +

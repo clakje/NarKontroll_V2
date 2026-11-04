@@ -134,7 +134,7 @@ Designet er laget med skillen `apple-design` (HIG som grunnlag, WCAG 2.1 AA som 
   overskriften **Obligatoriske moduler** står del A «Kom i gang» (M0, kortet «Start her!»), del B «Caser»
   (Case 1–9 og TIPS) og del C «Til slutt» (Gode råd og Avslutning). Under **Valgfrie moduler** står del D
   «Fordypning» med fem moduler. Fra 1000 px bredde står gruppenavnet med bokstav og «x av y» til venstre for
-  kortene. Casekortene har appknappens farge øverst. En fullført modul får **grønt kort med hake**
+  kortene. Kortene har ikke appknappens farge (ni farger i rutenettet ble for urolig). Fargen står i casen og på QR-arket. En fullført modul får **grønt kort med hake**
   (Alternativ 1 på lysbilde 4). Anbefalt neste modul har ramme, og en valgfri modul anbefales først når del
   A–C er fullført. Nederst er en smal fremdriftslinje som teller bare obligatoriske moduler, med én knapp videre
   («Start kurset», «Fortsett: …» eller «Neste: …»). Etter hver modul kommer deltakeren tilbake til hovedmenyen.
@@ -146,6 +146,12 @@ Designet er laget med skillen `apple-design` (HIG som grunnlag, WCAG 2.1 AA som 
   «x av y steg»), og anbefalt neste rad er fremhevet med «Fortsett» eller «Start». Fremdriften med knappen videre
   står øverst til høyre, og del D står i en smal kolonne under den (`listeTekst` på gruppen). Listemenyen ruller
   på lave skjermer. Under 1000 px står alt i én kolonne.
+- **Typografi i hovedmenyen:** én font (systemfonten) i fem størrelser og tre vekter, som tokens på `:root`:
+  `--t-tittel` 24 px, `--t-overskrift` 18 px, `--t-kort` 16 px, `--t-brod` 15 px og `--t-liten` 13 px.
+  700 brukes på struktur (sidetittel, delene), 600 på kort, etiketter og knapper, og 400 på tekst. Bare
+  «Obligatoriske moduler» og «Valgfrie moduler» står med store bokstaver. «Case 1» på kortet står i vanlig
+  skrift og grått, så tittelen er det som leses. Bryteren **Kort | Liste** er en nøytral segmentkontroll.
+  Farge er spart til status (grønn = fullført, gul = utkast) og det som er anbefalt neste (teal).
 - **Signaturelementet** er skannesonen: en rolig mintflate med QR-kodene, som kamerarammen i appen.
   Resten av siden er stille.
 - **Farger** fra logoen: teal `#186F7B` (5,8:1 på hvitt) og mint `#79E3E0` (flater og markering).
