@@ -38,7 +38,7 @@
  */
 window.KURS = {
   tittel: "NarKontroll – opplæring",
-  versjon: "0.2-dummy",
+  versjon: "0.3-testdata",
 
   /* Hovedmenyen: første side deltakeren ser (rett etter introfilmen), og siden de kommer tilbake til
      etter hver modul. Ingressen er ett eller flere avsnitt under tittelen, i full bredde.
@@ -94,10 +94,12 @@ window.KURS = {
           tekst: "Gjør punktene i appen på mobilen.",
           rekke: [
             { tekst: "Start **NarKontroll**-appen på mobilen. **Ikke logg inn.**" },
-            { tekst: "Trykk på ikonet øverst til høyre for å gå til **Opplæringsmodus**. {ikon:opplaeringsmodus}", merknad: "I Opplæringsmodus tæpper du med ditt eget ID-kort både for signering (SIGN1) og dobbeltsignering (SIGN2). Ekte registreringer på ekte lagre må signeres av to ulike brukere. Knappene i startmenyen er grå fordi du ikke har valgt lager ennå." },
+            // Testdataarket fra appen: det oransje hatt-ikonet på påloggingssiden, og «Start opplæring»
+            { tekst: "Trykk på det oransje **hatt-ikonet** øverst til høyre på påloggingssiden. {ikon:opplaeringsmodus} Bekreft **Start opplæring**.", merknad: "Det første ID-kortet du tæpper, blir ditt i opplæringen. Tæpper du samme kort til dobbeltsigneringen (SIGN2), signerer en testkollega for deg. Ekte registreringer må signeres av to ulike brukere. Knappene i startmenyen er grå fordi du ikke har valgt lager ennå." },
             { tekst: "Spør appen om å få bruke kameraet? Trykk **Tillat**.", merknad: "Dette skjer bare første gang du åpner appen." },
-            { kode: "LAGER-01", tekst: "Trykk på **Angi lager**, og skann lagerkoden.", merknad: "Når lageret er valgt, får knappene farger." },
-            { tekst: "Nå er du i **Opplæringsmodus**. Øverst står lageret: **TEST Medisinrom 1**. Se på startmenyen og hvordan knappene er satt opp.", merknad: "Opplæringsmodus er markert med en oransje stripe øverst i appen. QR-kodene i kurset er ikke ekte koder, og virker bare i Opplæringsmodus." }
+            { kode: "LAGER-01", tekst: "Trykk på **Velg lager**, og skann koden til medisinrommet.", merknad: "Når lageret er valgt, får knappene farger. Virker ikke kameraet, trykker du **Angi TEST-lager (opplæring)** i stedet." },
+            // Testdataarket: alt nullstilles når opplæringen avsluttes. Casene bygger på hverandre (beholdning, utsatt dobbeltkontroll)
+            { tekst: "Nå er du i **Opplæringsmodus**. Øverst står lageret: **Test Medisinrom (opplæring)**. Se på startmenyen og hvordan knappene er satt opp.", merknad: "Den oransje stripen **OPPLÆRING** vises så lenge du er i Opplæringsmodus. Ikke trykk **Avslutt** i stripen før du er ferdig med casene. Da nullstilles alt du har registrert." }
           ]
         }
       ]
@@ -121,7 +123,7 @@ window.KURS = {
             { tekst: "Trykk på **UTTAK** til pasient." },
             { kode: "PROD-OXYNORM-5", mengde: 1, enhet: "stk", tekst: "Skann produktkoden. Skriv inn mengden, og trykk **Fortsett**." },
             { kode: "PAS-01", tekst: "Skann pasient-ID-koden." },
-            { tekst: "Se over oppsummeringsbildet. Tell hvor mange Oxynorm det er igjen. Ny beholdning i appen skal stemme med det du teller.", merknad: "Beholdningen er 20 stk før uttaket. [AVKLARES: startbeholdningen i Opplæringsmodus må stemme med kurset]" }
+            { tekst: "Se over oppsummeringsbildet. Tell hvor mange Oxynorm det er igjen. Ny beholdning i appen skal stemme med det du teller.", merknad: "Beholdningen er 40 stk før uttaket." }
           ]
         },
         {
@@ -134,7 +136,7 @@ window.KURS = {
             tittel: "Dobbeltkontroll",
             rader: [
               ["A-preparat", "Alltid dobbeltkontroll, etter forskriftskrav. Det samme gjelder kassasjon"],
-              ["B-preparat", "Ikke samme krav, men mange enheter har dobbeltsignering som lokalt krav"],
+              ["B-preparat", "Ikke samme krav, men mange enheter har dobbeltsignering som lokalt krav. Det har også Test Medisinrom i Opplæringsmodus"],
               // R2-9: varselet til andre brukere
               ["Kan utsettes", "For eksempel UTTAK til pasient uten avvik. Utsetter du dobbeltsigneringen, får andre brukere som er innlogget på samme lager, et varsel."],
               ["Kan ikke utsettes", "Røde knapper og røde brytere, og registreringer med avvik. De lagres ikke før begge har signert"]
@@ -173,14 +175,14 @@ window.KURS = {
           // og deltakeren ser den korrigerte beholdningen i appen, ikke i et kontrollspørsmål (C2-03).
           type: "registrer",
           tittel: "Beholdningen stemmer ikke",
-          tekst: "Du tar ut 1 Oxynorm og teller det som er igjen. Appen sier at det skal være 18, men du teller 17. Du mistenker at en kollega har glemt å registrere et uttak. Derfor korrigerer du beholdningen i samme registrering. Da blir det et **avvik**.",
+          tekst: "Du tar ut 1 Oxynorm og teller det som er igjen. Appen sier at det skal være 38, men du teller 37. Du mistenker at en kollega har glemt å registrere et uttak. Derfor korrigerer du beholdningen i samme registrering. Da blir det et **avvik**.",
           rekke: [
             { tekst: "Trykk på **UTTAK** til pasient." },
             { kode: "PROD-OXYNORM-5", mengde: 1, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { kode: "PAS-01", tekst: "Skann pasient-ID-koden." },
-            { tekst: "Tell hvor mange Oxynorm det er igjen. Appen sier 18, men du teller 17. Følg instruksjonene i appen for å korrigere beholdningen.", merknad: "Beholdningen er 19 stk før uttaket. [AVKLARES: hvor i flyten korrigeringen gjøres]" },
+            { tekst: "Tell hvor mange Oxynorm det er igjen. Appen sier 38, men du teller 37. Følg instruksjonene i appen for å korrigere beholdningen.", merknad: "Beholdningen er 39 stk før uttaket. [AVKLARES: hvor i flyten korrigeringen gjøres]" },
             { tekst: "Velg sannsynlig årsak til avviket, og skriv en forklarende kommentar.", merknad: "Eksempel: «Mistenker at forrige uttak ikke er registrert.»" },
-            { tekst: "Se på oppsummeringsbildet. Ny beholdning skal nå stemme med det du teller: 17 stk." }
+            { tekst: "Se på oppsummeringsbildet. Ny beholdning skal nå stemme med det du teller: 37 stk." }
           ]
         },
         {
@@ -191,7 +193,7 @@ window.KURS = {
           punkter: [
             "Avvik kan ikke utsettes. Registreringen lagres ikke før begge har signert.",
             "Bruker 2 trenger ikke logge inn, bare tæppe ID-kortet.",
-            "I Opplæringsmodus signerer du begge med ditt eget kort."
+            "I Opplæringsmodus tæpper du ditt eget kort to ganger. Andre gang signerer en testkollega for deg."
           ],
           tips: "Skal samme pasient ha flere legemidler? Slå på bryteren **Nytt uttak til samme pasient** før du signerer. Da slipper du å skanne pasienten på nytt."
         },
@@ -234,7 +236,7 @@ window.KURS = {
             { tekst: "Trykk på **TILBAKELEGGE** fra pasient." },
             { kode: "PROD-SOBRIL-10", mengde: 1, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { tekst: "Velg **Ukjent pasient** i stedet for å skanne en pasient." },
-            { tekst: "Tæpp ID-kortet for å signere og lagre." }
+            { tekst: "Tæpp ID-kortet for å signere og lagre.", merknad: "Test Medisinrom har dobbeltsignering for B-preparater som lokalt krav. Ber appen om dobbeltkontroll, tæpper du ditt eget kort en gang til. Da signerer en testkollega." }
           ]
         }
       ]
@@ -268,11 +270,12 @@ window.KURS = {
         {
           type: "registrer",
           tittel: "Registrer resten av mottaket",
-          tekst: "Bryteren er fortsatt på, så du fortsetter rett med neste legemiddel. Husk regelen: 10 ml eller mer registreres som ml, under 10 ml som stk.",
+          tekst: "Bryteren er fortsatt på, så du fortsetter rett med neste legemiddel. Husk regelen: 10 ml eller mer registreres som ml, under 10 ml som stk. Se etter unntak.",
           rekke: [
             { kode: "PROD-OXYCODONE-INJ", mengde: 20, enhet: "stk", tekst: "Skann, skriv inn mengden, og signer og lagre.", merknad: "Flytende, 2 ml per ampulle. Altså stk." },
-            // R2-18: ml etter fagekspertene. Mengden venter på svar (README, spørsmål 4)
-            { kode: "PROD-METADON-MIKST", mengde: 2, enhet: "ml", tekst: "Skann, skriv inn mengden, og signer og lagre.", merknad: "Flytende, registreres i ml. [AVKLARES: mengde i ml, for eksempel 2 flasker × 100 ml]" }
+            // Testdataarket: Metadon mikstur 50 ml registreres i stk, unntak for flytende (hel flaske til én pasient).
+            // Erstatter ml fra R2-18 og spørsmål 4 i Endringer/README.md
+            { kode: "PROD-METADON-MIKST", mengde: 2, enhet: "stk", tekst: "Skann, skriv inn mengden, og signer og lagre.", merknad: "Flytende, men et unntak: en hel flaske går til én pasient. Altså stk." }
           ]
         },
         {
@@ -288,7 +291,7 @@ window.KURS = {
         },
         {
           type: "sporsmal",
-          tekst: "Hvilken enhet registrerer du Cosylan mikst 180 ml i?",
+          tekst: "Hvilken enhet registrerer du Cosylan mikstur (180 ml per flaske) i?",
           alternativer: ["stk", "ml", "mg"],
           fasit: "ml",
           forklaring: "Flytende legemidler på 10 ml eller mer registreres som ml."
@@ -327,7 +330,7 @@ window.KURS = {
             { tekst: "Trykk på **Signeringsoppgaver og nylig historikk**, den grønne knappen øverst med det røde tallet." },
             { tekst: "Finn uttaket fra Case 1 i listen over registreringer som venter på dobbeltsignering. [AVKLARES: navnet på fanen]" },
             { tekst: "Kontroller registreringen, og tell beholdningen. Langtrykk så på registreringen." },
-            { tekst: "Bekreft beholdningen ved å tæppe ID-kortet.", merknad: "I Opplæringsmodus bruker du ditt eget kort." },
+            { tekst: "Bekreft beholdningen ved å tæppe ID-kortet.", merknad: "I Opplæringsmodus tæpper du ditt eget kort. Da signerer en testkollega." },
             { tekst: "Gå tilbake til startmenyen. Det røde tallet er borte når alle dobbeltsigneringer er gjort." }
           ]
         },
@@ -373,16 +376,16 @@ window.KURS = {
       tittel: "OVERFØRING til/fra eget underlager",
       knapp: "overfore",
       utkast: true,
-      // R2-26: underlageret heter TEST Underlager i Opplæringsmodus
-      kortTekst: "Medisintrallen skal fylles opp. Overfør 5 stk Oxynorm kaps 5 mg fra TEST Medisinrom 1 til TEST Underlager. Etterpå fører du 2 stk tilbake til medisinrommet.",
+      // R2-26, testdataarket: underlageret heter Test Underlager (opplæring)
+      kortTekst: "Medisintrallen skal fylles opp. Overfør 5 stk Oxynorm kaps 5 mg fra Test Medisinrom til Test Underlager. Etterpå fører du 2 stk tilbake til medisinrommet.",
       steg: [
         {
           type: "registrer",
           tittel: "Fyll opp medisintrallen",
-          tekst: "Medisintrallen er et underlager til medisinrommet. I Opplæringsmodus heter underlageret **TEST Underlager**.",
+          tekst: "Medisintrallen er et underlager til medisinrommet. I Opplæringsmodus heter underlageret **Test Underlager (opplæring)**.",
           rekke: [
             { tekst: "Trykk på **OVERFØRE** til eget underlager." },
-            { kode: "UNDERLAGER-01", tekst: "Skann koden til underlageret.", merknad: "[AVKLARES: skannes underlageret, eller velges det i en liste?]" },
+            { kode: "UNDERLAGER-01", tekst: "Skann koden til underlageret." },
             { kode: "PROD-OXYNORM-5", mengde: 5, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { tekst: "Kontroller oppsummeringen, og tæpp ID-kortet for å signere." }
           ]
@@ -391,7 +394,7 @@ window.KURS = {
           // R2-3: tittelen sier «til/fra», så casen øver også TILBAKEFØRE
           type: "registrer",
           tittel: "Før legemidler tilbake",
-          tekst: "Det ble lagt for mange Oxynorm i medisintrallen. 2 stk skal tilbake til medisinrommet. Da bruker du **TILBAKEFØRE**. [AVKLARES: kan TILBAKEFØRE brukes i Opplæringsmodus? Knappen er blek på lysbilde 4]",
+          tekst: "Det ble lagt for mange Oxynorm i medisintrallen. 2 stk skal tilbake til medisinrommet. Da bruker du **TILBAKEFØRE**.",
           rekke: [
             { tekst: "Trykk på **TILBAKEFØRE** fra eget underlager." },
             { kode: "UNDERLAGER-01", tekst: "Skann koden til underlageret." },
@@ -432,6 +435,8 @@ window.KURS = {
         },
         {
           // R2-3: ETTERKASSERE er nytt i tittelen. Innholdet venter på svar (README, spørsmål 9)
+          // Testdataarket fra appen: Oxycodone Hameln inj (PROD-OXYCODONE-INJ) er lagt inn for å øve ETTERKASSASJON
+          // (hovedregel for flytende: 2 ml til én pasient). Kan bli en registrer-rad når fremgangsmåten er avklart
           type: "info",
           tittel: "Når bruker du ETTERKASSERE?",
           tekst: "[AVKLARES: når brukes ETTERKASSERE, og hvor i appen? Er det kassasjon som er knyttet til en registrering du allerede har gjort, for eksempel resten av en ampulle etter UTTAK?]"
@@ -468,8 +473,8 @@ window.KURS = {
           rekke: [
             { tekst: "Trykk på **LÅN** til/fra annen enhet." },
             { kode: "PROD-OXYCODONE-INJ", mengde: 2, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
-            { kode: "LAGER-02", tekst: "Skann lagerkoden til mottakeren." },
-            { tekst: "LÅN er en rød knapp. Du og den som låner, signerer begge med en gang. I Opplæringsmodus tæpper du ditt eget kort **to ganger**." }
+            { kode: "LAGER-02", tekst: "Skann lagerkoden til mottakeren.", merknad: "[AVKLARES: Opplæringsmodus har bare Test Medisinrom og Test Underlager. Hvilken lagerkode skal skannes som mottaker?]" },
+            { tekst: "LÅN er en rød knapp. Du og den som låner, signerer begge med en gang. I Opplæringsmodus tæpper du ditt eget kort **to ganger**. Andre gang signerer en testkollega." }
           ]
         },
         {
@@ -606,7 +611,7 @@ window.KURS = {
         {
           type: "instruks",
           tittel: "Logg inn med ekte bruker",   // R2-39
-          tekst: "Logg inn i appen med ditt ekte brukernavn og passord. Tilgangen kontrolleres, og du får opp hovedmenyen."
+          tekst: "Trykk **Avslutt** i den oransje stripen på forsiden. Alt du registrerte i opplæringen, nullstilles. Logg så inn i appen med ditt ekte brukernavn og passord. Tilgangen kontrolleres, og du får opp hovedmenyen."
         },
         {
           type: "info",

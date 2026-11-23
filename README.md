@@ -4,8 +4,9 @@ Et guidet kurs på PC mens deltakeren bruker den ekte NarKontroll-appen på mobi
 Kurset viser oppgaven til venstre. Til høyre, i «skannesonen», står det deltakeren skal gjøre
 i appen, med kodene som skal skannes. Se `Losningsforslag.md` del 4 for idé og avgrensning.
 
-> Alt faginnhold, alle koder og all beholdning er **dummy**. Tekst merket
-> `[AVKLARES: …]` vises som gul merkelapp i kurset.
+> Lager- og legemiddelkodene og startbeholdningen er testdataene fra appens Opplæringsmodus (se
+> «Testkoder fra Opplæringsmodus»). Pasientkodene og faginnhold som ikke er godkjent, er fortsatt **dummy**.
+> Tekst merket `[AVKLARES: …]` vises som gul merkelapp i kurset.
 
 ## Kom i gang
 
@@ -28,7 +29,7 @@ js/scorm.js           felles SCORM 1.2-wrapper med lokal testmodus
 js/app.js             konseptets logikk
 js/vendor/qrcode.js   QR-generator (Kazuhiko Arase, MIT), lagt lokalt
 content/kurs.js       moduler, steg og gruppene i hovedmenyen (felles innholdsmodell)
-content/koder.js      QR-register. Bytt bare `payload` når de ekte kodene kommer
+content/koder.js      koderegister: testkodene fra Opplæringsmodus (QR for rom, EAN-13 for legemidler) og startbeholdning
 content/skjermer.js   register over skjermbilder. Tomt: kurset viser ikke bilder av appen (G-04)
 assets/               logo, ikon for Opplæringsmodus, skjermbilder og introfilm (video/introfilm.mp4)
 scripts/pakk-scorm.py lager zip-filen
@@ -88,6 +89,33 @@ med det de teller. Kurset viser ingen bilder av appen.
 Målet er 15–20 minutter for del A–C. M0 sier ca. 20 minutter. Det må måles med en testperson.
 
 M0 og Case 1–4 bygger på manus. Case 5–9, TIPS og del D er merket **Utkast, ikke faglig godkjent**.
+
+## Testkoder fra Opplæringsmodus
+
+Kodene i `content/koder.js` kommer fra arket «NarKontroll – Opplæringsmodus. Testdata og skannbare koder for
+opplæring» fra apputvikleren. De gir bare treff i Opplæringsmodus, og ekte koder gir ikke treff der.
+
+- **Rom:** Test Medisinrom (opplæring) og Test Underlager (opplæring) har QR-koder med lager-ID-en (UUID).
+  Test Medisinrom har dobbeltsignering for B-preparater som lokalt krav. Det står i Case 1 (faktapanelet) og Case 3.
+- **Legemidler:** ni legemidler med test-EAN (`2700000001011`–`2700000001097`). Kurset tegner dem som EAN-13-strekkoder
+  (`eanSvg()` i `app.js`). På skjermen er de minst 200 px brede, og på QR-arket 37,3 mm (0,33 mm per modul,
+  nominell størrelse). Kontrollsifrene er sjekket.
+- **Startbeholdning** står som `start` på hvert legemiddel og vises i utviklermodus under **Koder**. Casene bygger
+  på den: Oxynorm er 40 før Case 1, og 39 før Case 2 (appen sier 38, deltakeren teller 37).
+- **Nullstilling:** alt nullstilles når opplæringen avsluttes i appen («Avslutt» i den oransje stripen, eller «Logg av»).
+  M0 sier at deltakeren ikke skal avslutte før casene er ferdige, og M13 sier at de skal avslutte før de logger inn.
+- **Metadon mikstur 50 ml** registreres i stk (unntak for flytende: hel flaske til én pasient). Case 4 er rettet.
+- **Penthrox** (C-preparat som håndteres som B) og ETTERKASSASJON med Oxycodone er med i testdataene, men ikke i
+  kurset ennå.
+- **Testpasienter:** Line Danser, Finn Dottno, Gry Telokk og Harry Händel har QR med fødselsnummeret (fiktivt).
+  Appen kan også OCR-lese sifrene, så kurset viser fødselsnummeret under navnet, også på QR-arket.
+- **ID-kort:** kortene slås opp lokalt. Det første ukjente kortet blir «Opplæring Bruker», et annet kort blir en
+  testkollega (Kari Nordmann, Ola Hansen eller Per Olsen), og samme kort til kontrollsignaturen gir en signatur fra
+  en testkollega. M0, Case 2, 3, 5 og 8 sier dette. NFC krever en fysisk iPhone.
+- Test-EAN-ene er interne koder (27000000010x), ikke ekte GTIN.
+- **Mangler i testdataene:** et annet medisinrom som mottaker ved LÅN i Case 8 (LAGER-02 er dummy og merket AVKLARES).
+- QR-kodene antas å inneholde bare teksten som står ved koden på arket (UUID for rom, fødselsnummer for pasienter).
+  Skann dem med appen i Opplæringsmodus for å bekrefte.
 
 ## SCORM
 
@@ -181,8 +209,8 @@ Designet er laget med skillen `apple-design` (HIG som grunnlag, WCAG 2.1 AA som 
 
 ## Åpne punkter som påvirker dette konseptet
 
-- Beholdningen i appens Opplæringsmodus må stemme med kurset, og vi må vite når den nullstilles.
-- De ekte QR-kodene (`koder.js`) fra apputvikler, også lagerkoden `LAGER-01` i M0.
+- Et mottakerlager for LÅN i Case 8 fra apputvikler (se «Testkoder fra Opplæringsmodus»).
+- Test at alle kodene i kurset og på QR-arket kan skannes med appen i Opplæringsmodus.
 - Spørsmålene fra runde 2 står i «Spørsmål til fagekspertene» i `Endringer/README.md`. Den listen kan sendes
   til fagekspertene.
 - Hele listen over AVKLARES finner du i utviklermodus under **AVKLARES**.

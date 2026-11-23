@@ -446,6 +446,9 @@ kbd {
   overflow: hidden;
 }
 .qr-flate svg { display: block; width: 100%; height: 100%; }
+/* Strekkoden (EAN-13, 113 moduler med stillesone) er bred og lav. Minst ca. 2 px per modul på skjerm */
+.qr-flate[data-format="ean13"] { width: clamp(240px, 26vw, 340px); aspect-ratio: auto; padding: 6px 4px 2px; }
+.qr-flate[data-format="ean13"] svg { height: auto; }
 button.qr-flate { cursor: pointer; }
 button.qr-flate:hover { box-shadow: 0 0 0 3px var(--mint), 0 10px 30px rgba(15, 43, 47, .14); }
 
@@ -644,6 +647,9 @@ button.signatur:hover { background: var(--mint-myk); }
 .rekke-merknad .ikon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; color: var(--obs); }
 /* Aldri under ca. 3 cm på en 16"-skjerm. Avstanden mellom kodene gjør at kameraet tar den du sikter på */
 .rekke-qr .qr-flate { width: clamp(120px, 17vh, 168px); border-radius: 8px; box-shadow: 0 0 0 1px #E1E6E7; }
+.rekke-qr .qr-flate[data-format="ean13"] { width: clamp(200px, 25vh, 232px); }
+/* Fødselsnummeret til testpasienten, stort og i én blokk, så kameraet kan OCR-lese det (som på testdataarket) */
+.fnr { font-family: var(--mono); font-size: 1.375rem; line-height: 1.2; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--blekk); }
 .sone-hoyre { font-size: .8125rem; color: var(--blekk-2); text-align: right; }
 .sone[data-rekke] .dev-hint { align-self: center; }
 
@@ -1100,6 +1106,8 @@ body:has(.intro[open]) { overflow: hidden; }
   .navrad .knapp { flex: 1; }
   .navrad-hoyre { flex: 1; }
   .fakta-rad { grid-template-columns: 1fr; gap: 2px; }
+  /* Strekkoden er for bred ved siden av teksten. Den står under, så teksten ikke klemmes */
+  .rekke-qr:has([data-format="ean13"]) { grid-column: 2 / -1; }
 }
 
 @media (forced-colors: active) {
@@ -1170,6 +1178,8 @@ body:has(.intro[open]) { overflow: hidden; }
   .rute-bilde { display: flex; justify-content: center; align-items: center; height: 28mm; background: #E9F5F4; border-bottom: .75pt solid #CFE7E6; }
   .rute-qr { padding: 1mm; background: #fff; border-radius: 1.5mm; }
   .rute-qr svg { display: block; width: 25mm; height: 25mm; }
+  /* EAN-13 i nominell størrelse: 0,33 mm per modul */
+  .rute-qr svg.ean { width: 37.3mm; height: auto; }
   .rute-tlf { display: flex; align-items: center; justify-content: center; width: 18mm; height: 25mm; border: 1.2pt solid #0F2B2F; border-radius: 3mm; background: #fff; }
   .rute-tlf > .ikon { width: 10mm; height: 10mm; color: #186F7B; }
   .rute-tlf:has(.ark-appknapp) { width: 32mm; }

@@ -204,6 +204,41 @@
     return qrBuffer[payload];
   }
 
+  /* EAN-13-strekkode for legemidlene (test-EAN fra Opplæringsmodus). 95 moduler med 11 modulers
+     stillesone til venstre og 7 til høyre, og sifrene under. Ingen crispEdges: avrunding til hele
+     piksler gjør strekene ulikt brede, og det tåler skanneren dårligere enn myke kanter. */
+  var EAN_L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"];
+  var EAN_PARITET = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"];
+  var eanBuffer = {};
+  function eanSvg(ean) {
+    if (eanBuffer[ean]) return eanBuffer[ean];
+    if (!/^\d{13}$/.test(ean)) return qrSvg(ean);
+    function r(s) { return s.replace(/./g, function (b) { return b === "1" ? "0" : "1"; }); }
+    var d = ean.split("").map(Number), par = EAN_PARITET[d[0]];
+    // [mønster, lang strek (vaktstrek)]
+    var deler = [["101", 1]];
+    for (var i = 1; i <= 6; i++) deler.push([par[i - 1] === "L" ? EAN_L[d[i]] : r(EAN_L[d[i]]).split("").reverse().join(""), 0]);
+    deler.push(["01010", 1]);
+    for (i = 7; i <= 12; i++) deler.push([r(EAN_L[d[i]]), 0]);
+    deler.push(["101", 1]);
+    var venstre = 11, bredde = venstre + 95 + 7, hoyde = 46, vakt = 5, x = venstre, sti = "";
+    deler.forEach(function (del) {
+      for (var j = 0; j < del[0].length; j++, x++) {
+        if (del[0][j] === "1") sti += "M" + x + " 4h1v" + (hoyde - 4 + (del[1] ? vakt : 0)) + "h-1z";
+      }
+    });
+    var tekst = function (s, x0) { return '<text x="' + x0 + '" y="' + (hoyde + 10) + '">' + s + "</text>"; };
+    eanBuffer[ean] = '<svg class="ean" viewBox="0 0 ' + bredde + " " + (hoyde + 13) + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect width="' + bredde + '" height="' + (hoyde + 13) + '" fill="#fff"/><path d="' + sti + '" fill="#000"/>' +
+      '<g fill="#000" font-family="ui-monospace, Consolas, monospace" font-size="9.5" text-anchor="middle">' +
+      tekst(ean[0], venstre - 5) + tekst(ean.slice(1, 7), venstre + 3 + 21) + tekst(ean.slice(7), venstre + 50 + 21) + "</g></svg>";
+    return eanBuffer[ean];
+  }
+
+  // Koden slik den skal skannes: QR for lager og pasient, strekkode for legemidler
+  function kodeSvg(k) { return k.format === "ean13" ? eanSvg(k.payload) : qrSvg(k.payload); }
+  function kodeType(k) { return k.format === "ean13" ? "Strekkode" : "QR-kode"; }
+
   /* ───────────── Lagring (SCORM) ───────────── */
 
   function lagre() {
@@ -526,15 +561,21 @@
   function qrFlateHtml(kodeId, rad) {
     var k = KODER[kodeId], navn = esc(k.navn);
     var ferdig = rad != null && skannet[rad];
+    var format = k.format === "ean13" ? ' data-format="ean13"' : "";
     var flate = dev
-      ? '<button class="qr-flate' + (ferdig ? " skannet" : "") + '" type="button" data-handling="skann"' + (rad != null ? ' data-rad="' + rad + '"' : "") + ' aria-label="Simuler skanning av ' + navn + '">'
-      : '<div class="qr-flate" role="img" aria-label="QR-kode for ' + navn + ", " + esc(kodeId) + ', dummy">';
-    flate += qrSvg(k.payload) + '<span class="skannelinje"></span><span class="skannet-hake">' + ikon("i-sjekk") + "</span>";
+      ? '<button class="qr-flate' + (ferdig ? " skannet" : "") + '"' + format + ' type="button" data-handling="skann"' + (rad != null ? ' data-rad="' + rad + '"' : "") + ' aria-label="Simuler skanning av ' + navn + '">'
+      : '<div class="qr-flate"' + format + ' role="img" aria-label="' + kodeType(k) + " for " + navn + (k.dummy ? ", plassholder" : "") + '">';
+    flate += kodeSvg(k) + '<span class="skannelinje"></span><span class="skannet-hake">' + ikon("i-sjekk") + "</span>";
     return flate + (dev ? "</button>" : "</div>");
   }
 
+  // Under navnet: bare plassholderkoder får merkelapp. Testkodene fra Opplæringsmodus står uten,
+  // og strekkoden har sifrene i selve koden. Pasienter får fødselsnummeret, så appen kan OCR-lese det
   function kodeMetaHtml(kodeId) {
-    return '<p class="qr-meta"><span class="kode-id">' + esc(kodeId) + '</span><span class="dummy" title="Plassholderkode. Den ekte appen kjenner den ikke igjen ennå.">DUMMY</span></p>';
+    var k = KODER[kodeId];
+    if (k.type === "pasient" && !k.dummy) return '<p class="fnr" aria-label="Fødselsnummer ' + esc(k.payload.split("").join(" ")) + '">' + esc(k.payload) + "</p>";
+    if (!k.dummy) return "";
+    return '<p class="qr-meta"><span class="kode-id">' + esc(kodeId) + '</span><span class="dummy" title="Plassholderkode. Appen kjenner den ikke igjen ennå.">DUMMY</span></p>';
   }
 
   function qrPanel(st) {
@@ -678,7 +719,7 @@
     var h = '<div class="startmeny"' + (fremhev.length ? " data-fokus" : "") + ">";
     h += '<div class="sm-topp"><div class="sm-bruker">Pålogget bruker:<strong>Opplæringsmodus</strong></div>' +
       '<div class="sm-logg"><svg aria-hidden="true"><use href="#nk-mark"/></svg>Logg av</div></div>';
-    h += '<div class="sm-lager">TEST Medisinrom 1</div><div class="sm-rutenett">';
+    h += '<div class="sm-lager">Test Medisinrom (opplæring)</div><div class="sm-rutenett">';
     MENYREKKEFOLGE.forEach(function (id) {
       var k = APPKNAPPER[id];
       var fr = fremhev.indexOf(id) >= 0;
@@ -690,7 +731,7 @@
     });
     h += '</div><div class="sm-bunn"><span>⚙︎</span><span>ⓘ 4.0</span></div></div>';
 
-    var beskr = "Skjematisk startmeny for TEST Medisinrom 1.";
+    var beskr = "Skjematisk startmeny for Test Medisinrom (opplæring).";
     if (fremhev.length) beskr += " Fremhevet: " + fremhev.map(function (id) { return APPKNAPPER[id].merke; }).join(" og ") + ".";
     if (badge) beskr += " " + APPKNAPPER.oversikt.navn + " viser et rødt varsel med tallet " + badge + ".";
     else if (meny.badge === 0) beskr += " " + APPKNAPPER.oversikt.navn + " har ikke noe varsel.";
@@ -975,7 +1016,8 @@
         (st.rekke || []).forEach(function (r) {
           var k = r.kode && KODER[r.kode];
           deler.push({ nr: ++nr, bilde: ruteBilde(r), innhold:
-            (k ? '<p class="rute-navn">' + esc(k.navn) + " <span>" + esc(r.kode) + " · DUMMY</span></p>" : "") +
+            (k ? '<p class="rute-navn">' + esc(k.navn) + (k.dummy ? " <span>" + esc(r.kode) + " · DUMMY</span>" : "") + "</p>" +
+              (k.type === "pasient" && !k.dummy ? '<p class="fnr">' + esc(k.payload) + "</p>" : "") : "") +
             (r.mengde != null ? '<p class="rute-mengde">Mengde <b>' + esc(tall(r.mengde)) + "</b> " + fmt(r.enhet || "") + "</p>" : "") +
             '<p class="rute-tekst">' + fmt(r.tekst) + "</p>" + (r.merknad ? '<p class="rute-merknad">' + fmt(r.merknad) + "</p>" : "") });
         });
@@ -1027,7 +1069,7 @@
       (m.kortTekst ? '<div class="ark-situasjon">' + (knapp ? appknappHtml(m.knapp) : "") +
         '<div><p class="ark-etikett">Situasjon</p><p>' + fmt(m.kortTekst) + "</p></div></div>" : "") +
       '<p class="ark-slik">' + (m.kortTekst ? "Les situasjonen høyt. " : "") + 'Én gjør stegene i appen og skanner kodene rett fra arket, de andre følger med. Bytt på hvem som skanner.' +
-      "<span>Versjon " + esc(KURS.versjon) + ". Alle kodene er DUMMY-koder for Opplæringsmodus. Skriv ut i 100 % størrelse (ikke «tilpass til side») for riktig kodestørrelse.</span></p>" +
+      "<span>Versjon " + esc(KURS.versjon) + ". Kodene er testkoder og virker bare i Opplæringsmodus. Koder merket DUMMY er plassholdere som appen ikke kjenner igjen ennå. Skriv ut i 100 % størrelse (ikke «tilpass til side») for riktig kodestørrelse.</span></p>" +
       serie + (fasit.length ? '<p class="ark-fasit"><b>Fasit</b> ' + fasit.join(" ") + "</p>" : "") + "</section>";
   }
 
@@ -1045,7 +1087,7 @@
   // Tegningen i ruta: QR-koden, appknappen som skal trykkes, ID-kortet, eller en telefon med et ikon for handlingen
   function ruteBilde(r) {
     var k = r.kode && KODER[r.kode];
-    if (k) return '<div class="rute-qr">' + qrSvg(k.payload) + "</div>";
+    if (k) return '<div class="rute-qr">' + kodeSvg(k) + "</div>";
     if (/tæpp/i.test(r.tekst)) return kortTegning(1);
     var trykk = /Trykk på \*\*([^*]+)\*\*/.exec(r.tekst);
     var knapp = trykk && MENYREKKEFOLGE.filter(function (id) { var m = APPKNAPPER[id].merke; return m === trykk[1] || m.split(" ")[0] === trykk[1]; })[0];
@@ -1144,11 +1186,13 @@
       hode = ["Hva", "Hvor"];
       rader = samleAvklares().map(function (a) { return [esc(a.tekst), esc(a.sted)]; });
     } else {
-      tittel = "QR-register (koder.js)";
-      hode = ["ID", "Navn", "Payload"];
+      tittel = "Koderegister (koder.js)";
+      hode = ["ID", "Navn", "Kode", "Start medisinrom / underlager"];
       rader = Object.keys(KODER).map(function (id) {
-        var k = KODER[id];
-        return ["<code>" + esc(id) + "</code>", esc(k.navn), k.payload ? "<code>" + esc(k.payload) + "</code>" : '<span class="register-tom">NFC, ingen QR</span>'];
+        var k = KODER[id], s = k.start;
+        return ["<code>" + esc(id) + "</code>", esc(k.navn) + (k.ab ? " <span class=\"register-tom\">(" + esc(k.ab) + ")</span>" : ""),
+          k.payload ? esc(kodeType(k)) + "<br><code>" + esc(k.payload) + "</code>" + (k.dummy ? ' <span class="register-tom">DUMMY</span>' : "") : '<span class="register-tom">NFC, ingen kode</span>',
+          s ? esc(tall(s.medisinrom != null ? s.medisinrom : "–") + " / " + tall(s.underlager != null ? s.underlager : "–") + " " + k.enhet) : ""];
       });
     }
     var dlg = $("#dlg-register");

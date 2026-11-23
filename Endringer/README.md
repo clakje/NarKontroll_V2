@@ -100,11 +100,11 @@ registeret i utviklerpanelet.
 | 1 | Hovedmeny, del B: TIPS, kortet og steg 1 | Hva skal stå i kortet **TIPS: Viktig info**? | 04 |
 | 2 | Del D, alle fem modulene | Stemmer koblingen mellom lysbilde 41–45 og kortene? Og innholdet:<br>– **Akuttvogn**, steg 1: hvilke knapper i appen brukes når akuttvognen etterfylles etter bruk til pasient, og når holdbarheten er utløpt? Hva er forskjellen i registreringen?<br>– **Rette opp feil**, steg 1–3: teksten om å ikke dekke over andres feil, om at MOTTAK må stemme, og om sanntid og etterregistrering.<br>– **Glemmekort**, kortet og steg 1: når brukes glemmekort, og hvordan nullstiller man eget ansattkort?<br>– **Kjekt å vite**, kortet og steg 1: innholdet (lysbilde 44 har bare plassholdertekst).<br>– **Bidra til forbedring**, steg 1: hvor i appen sender man feil og forslag? | 04 |
 | 3 | Case 6, tittelen | Fagekspertene skrev «Overføring til/fra eget lagre». Vi bruker «OVERFØRING til/fra eget underlager», som i appen. Riktig? | 05 |
-| 4 | Case 4, steg 2, rad 2 | Metadon Nordic Drugs mikst registreres i ml. Hvor mange ml skal mottaket være? | 08 |
+| 4 | Case 4, steg 2, rad 2 | ~~Metadon Nordic Drugs mikst registreres i ml. Hvor mange ml skal mottaket være?~~ **Besvart** av testdataarket fra appen: Metadon mikstur 50 ml registreres i stk (hel flaske til én pasient). Mottaket er 2 stk | 08 |
 | 5 | Case 5, steg 1 rad 2, og steg 2 rad 1 | Hva heter de to fanene i Signeringsoppgaver og nylig historikk, og hva viser de? Finnes Avvik og Siste 14 dager fortsatt? | 09 |
 | 6 | Case 5, steg 2 | Betyr «Etterkommentarer» og «Dobbeltsignering» typene signeringsoppgaver som ligger der? | 09 |
 | 7 | Case 5, steg 4 | Kontrollspørsmålet om hvem som kan lese avvikskommentarer: beholde det? Foreløpig beholdt (valg a): punktet om at avvikskommentarer er skjult, står nå som tips på steg 2, så deltakeren har lest svaret. | 09 |
-| 8 | Case 6, steg 2 | Kan TILBAKEFØRE brukes i Opplæringsmodus? | 10 |
+| 8 | Case 6, steg 2 | ~~Kan TILBAKEFØRE brukes i Opplæringsmodus?~~ **Besvart** av testdataarket: Test Underlager brukes til overføring til og tilbakeføring fra eget underlager | 10 |
 | 9 | Case 7, steg 3 | Når brukes ETTERKASSERE, og hvordan gjøres det i appen? | 10 |
 | 10 | Hovedmeny, del D | Del D står under overskriften «Valgfrie moduler», så gruppen fikk tittelen «Fordypning» for ikke å gjenta overskriften. Passer det, eller ønsker dere et annet navn? | 05 |
 
