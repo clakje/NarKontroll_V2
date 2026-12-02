@@ -1,16 +1,15 @@
 /*
  * Kursinnhold for NarKontroll-opplæringen (felles innholdsmodell, se Losningsforslag.md 2.4).
  *
- * ALT innhold er DUMMY. Tekst i [AVKLARES: …] vises som gul merkelapp i kurset.
+ * ALT innhold er DUMMY. Tekst i vises som gul merkelapp i kurset.
  * **fet** i tekst blir fet skrift.
  *
  * Felt på en modul: id, nr, eyebrow, tittel, kortTekst, steg, og valgfritt:
  *   knapp      appknappen casen handler om (farge på kortet, se APPKNAPPER i app.js)
- *   utkast     true: merkelappen «Utkast» vises
  *   kortTittel kortere tittel som bare brukes på kortet i hovedmenyen. Uten den brukes `tittel`
- *   valgfri    true: teller ikke med for at kurset er fullført (del D)
+ *   valgfri    true: teller ikke med for at kurset er fullført (del C)
  *
- * Grupper (KURS.grupper): del («A»–«D»), tittel, tekst, moduler, og valgfri: true på del D.
+ * Grupper (KURS.grupper): del («A»–«D»), tittel, tekst, moduler, og valgfri: true på del C.
  *   listeTekst (valgfritt) brukes i stedet for `tekst` når hovedmenyen vises som liste.
  * Kurset er fullført når alle moduler uten `valgfri` er fullført (R2-3).
  *
@@ -43,26 +42,26 @@ window.KURS = {
   /* Hovedmenyen: første side deltakeren ser (rett etter introfilmen), og siden de kommer tilbake til
      etter hver modul. Ingressen er ett eller flere avsnitt under tittelen, i full bredde.
      Hold den kort, så hele menyen fortsatt får plass uten å rulle (H-04).
-     deler: de små overskriftene over del A–C (obligatorisk) og del D (valgfri) (R2-3). */
+     deler: de små overskriftene over de obligatoriske delene (A, B, D) og den valgfrie (C) (R2-3). */
   hovedmeny: {
     tittel: "Kurs i NarKontroll-appen",
     // R2-3: fire korte linjer fra fagekspertene
     ingress: [
       "NarKontroll® er en elektronisk løsning for regnskap og kontroll med A- og B-preparater.",
       "Dette kurset guider deg gjennom appens funksjoner så du skal bli trygg på å bruke appen på riktig måte.",
-      "Del A, B og C omhandler grunnleggende funksjoner og er obligatorisk for alle app-brukere.",
-      "Del D er valgfri, men også anbefalt for alle."
+      "Del A, B og D omhandler grunnleggende funksjoner og er obligatorisk for alle app-brukere.",
+      "Del C er valgfri, men også anbefalt for alle."
     ],
     deler: { obligatorisk: "Obligatoriske moduler", valgfri: "Valgfrie moduler" }
   },
 
-  /* Gruppene i hovedmenyen, i anbefalt rekkefølge. Del A–C er obligatoriske, del D er valgfri (R2-3).
-     Del D står under overskriften «Valgfrie moduler», så gruppen har en egen tittel. */
+  /* Gruppene i hovedmenyen, i rekkefølgen de vises. Del A, B og D er obligatoriske, del C er valgfri (R2-3).
+     Del C står nest sist, under overskriften «Valgfrie moduler». */
   grupper: [
     { del: "A", tittel: "Kom i gang", tekst: "Gjør denne først. Her gjør du klar appen på mobilen.", moduler: ["m0-velkommen"] },
-    { del: "B", tittel: "Caser", tekst: "Øv på situasjoner fra hverdagen. Casene bygger på hverandre, så ta dem gjerne i rekkefølge.", moduler: ["case-1", "case-2", "case-3", "case-4", "case-5", "case-6", "case-7", "case-8", "case-9", "tips"] },
-    { del: "C", tittel: "Til slutt", tekst: "Gode råd og innlogging med din egen bruker.", moduler: ["m12-gode-rad", "m13-avslutning"] },
-    { del: "D", tittel: "Fordypning", tekst: "Anbefalt for alle.", listeTekst: "Valgfritt, men anbefalt for alle – gjerne når del A–C er fullført.", valgfri: true, moduler: ["d-akuttvogn", "d-rette-opp-feil", "d-glemmekort", "d-kjekt-a-vite", "d-forbedring"] }
+    { del: "B", tittel: "Caser", tekst: "Øv på situasjoner fra hverdagen. Casene bygger på hverandre, så ta dem gjerne i rekkefølge.", moduler: ["case-1", "case-2", "case-3", "case-4", "case-5", "case-6", "case-7", "case-8", "case-9"] },
+    { del: "C", tittel: "Fordypning", tekst: "Anbefalt for alle.", listeTekst: "Valgfritt, men anbefalt for alle – gjerne når del A og B er fullført.", valgfri: true, moduler: ["d-akuttvogn", "d-rette-opp-feil", "d-glemmekort", "d-kjekt-a-vite", "d-forbedring"] },
+    { del: "D", tittel: "Til slutt", tekst: "Gode råd og innlogging med din egen bruker.", moduler: ["m12-gode-rad", "m13-avslutning"] }
   ],
 
   moduler: [
@@ -122,14 +121,15 @@ window.KURS = {
           rekke: [
             { tekst: "Trykk på **UTTAK** til pasient." },
             { kode: "PROD-OXYNORM-5", mengde: 1, enhet: "stk", tekst: "Skann produktkoden. Skriv inn mengden, og trykk **Fortsett**." },
-            { kode: "PAS-01", tekst: "Skann pasient-ID-koden." },
-            { tekst: "Se over oppsummeringsbildet. Tell hvor mange Oxynorm det er igjen. Ny beholdning i appen skal stemme med det du teller.", merknad: "Beholdningen er 40 stk før uttaket." }
+            // Fagekspert (rød skrift): kodetyper, bryterne på oppsummeringsbildet og den typiske nybegynnerfeilen
+            { kode: "PAS-01", tekst: "Skann pasient-ID-koden.", merknad: "Både pasient-ID (11 siffer) og produktkoden på legemidlet kan være lineær strekkode eller 2D-kode." },
+            { tekst: "Se nøye over bryterne og knappene på oppsummeringsbildet. Tell hvor mange Oxynorm det er igjen. Ny beholdning i appen skal stemme med det du teller.", merknad: "Beholdningen er 40 stk før uttaket. En typisk nybegynnerfeil er å forveksle tallet for transaksjonsmengde med tallet for ny beholdning." }
           ]
         },
         {
           type: "info",
           tittel: "Dobbeltkontroll: med en gang eller senere?",
-          tekst: "Oxynorm er et A-preparat, så uttaket må dobbeltkontrolleres. På et vanlig uttak kan du utsette dobbeltkontrollen hvis ingen kollega er ledig.",
+          tekst: "Oxynorm er et A-preparat, så uttaket må dobbeltkontrolleres. På et vanlig uttak kan du utsette dobbeltkontrollen hvis ingen kollega er ledig. Hvis du velger å utsette dobbeltsigneringen, går det et varsel til andre brukere som er innlogget på det samme lageret.",
           tips: "Få helst en annen til å dobbeltkontrollere samtidig med registreringen, eller så fort som mulig. Ikke overlat manglende dobbeltkontroller til neste skift.",
           panel: {
             type: "fakta",
@@ -180,7 +180,7 @@ window.KURS = {
             { tekst: "Trykk på **UTTAK** til pasient." },
             { kode: "PROD-OXYNORM-5", mengde: 1, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { kode: "PAS-01", tekst: "Skann pasient-ID-koden." },
-            { tekst: "Tell hvor mange Oxynorm det er igjen. Appen sier 38, men du teller 37. Følg instruksjonene i appen for å korrigere beholdningen.", merknad: "Beholdningen er 39 stk før uttaket. [AVKLARES: hvor i flyten korrigeringen gjøres]" },
+            { tekst: "Tell hvor mange Oxynorm det er igjen. Appen sier 38, men du teller 37. Følg instruksjonene i appen for å korrigere beholdningen.", merknad: "Beholdningen er 39 stk før uttaket." },
             { tekst: "Velg sannsynlig årsak til avviket, og skriv en forklarende kommentar.", merknad: "Eksempel: «Mistenker at forrige uttak ikke er registrert.»" },
             { tekst: "Se på oppsummeringsbildet. Ny beholdning skal nå stemme med det du teller: 37 stk." }
           ]
@@ -225,7 +225,7 @@ window.KURS = {
             { tekst: "Trykk på **TILBAKELEGGE** fra pasient." },
             { kode: "PROD-FENTANYL-50", mengde: 1, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { kode: "PAS-02", tekst: "Skann pasient-ID-koden.", merknad: "Vet du ikke hvilken pasient legemidlet kommer fra? Da velger du **Ukjent pasient** i stedet." },
-            { tekst: "Kontroller oppsummeringen, og tæpp ID-kortet for å signere.", merknad: "[AVKLARES: krav om dobbeltkontroll ved TILBAKELEGGE]" }
+            { tekst: "Kontroller oppsummeringen, og tæpp ID-kortet for å signere." }
           ]
         },
         {
@@ -313,7 +313,6 @@ window.KURS = {
       eyebrow: "Case 5",
       tittel: "Signeringsoppgaver og nylig historikk",
       knapp: "oversikt",
-      utkast: true,
       kortTekst: "Finn igjen registreringene du har gjort, og fullfør dobbeltkontrollen fra Case 1.",
       steg: [
         {
@@ -324,11 +323,11 @@ window.KURS = {
           tekst: "Uttaket fra Case 1 venter på dobbeltkontroll. Tenk deg at det er en kollega som har registrert det, og at du er den som kontrollerer.",
           punkter: [
             "På vakt dobbeltkontrollerer du alltid en annens registrering, aldri din egen.",
-            "I Opplæringsmodus finnes bare dine egne registreringer. Derfor spiller du kollegaen her. [AVKLARES: kan Opplæringsmodus ha en ferdig registrering fra en annen bruker?]"
+            "I Opplæringsmodus finnes bare dine egne registreringer. Derfor spiller du kollegaen her."
           ],
           rekke: [
             { tekst: "Trykk på **Signeringsoppgaver og nylig historikk**, den grønne knappen øverst med det røde tallet." },
-            { tekst: "Finn uttaket fra Case 1 i listen over registreringer som venter på dobbeltsignering. [AVKLARES: navnet på fanen]" },
+            { tekst: "Finn uttaket fra Case 1 i listen over registreringer som venter på dobbeltsignering." },
             { tekst: "Kontroller registreringen, og tell beholdningen. Langtrykk så på registreringen." },
             { tekst: "Bekreft beholdningen ved å tæppe ID-kortet.", merknad: "I Opplæringsmodus tæpper du ditt eget kort. Da signerer en testkollega." },
             { tekst: "Gå tilbake til startmenyen. Det røde tallet er borte når alle dobbeltsigneringer er gjort." }
@@ -340,15 +339,17 @@ window.KURS = {
           tittel: "Se gjennom fanene",
           tekst: "Signeringsoppgaver og nylig historikk har to faner. Du kan søke og filtrere i begge. Her finner du signeringsoppgavene:",
           punkter: [
-            "**Etterkommentarer**: registreringer som venter på en kommentar. [AVKLARES: stemmer det?]",
+            "**Etterkommentarer**: registreringer som venter på en kommentar.",
             "**Dobbeltsignering**: registreringer som venter på signatur nummer to."
           ],
           // R2-23: avvikspunktet er flyttet hit, så kontrollspørsmålet har grunnlag i teksten (README, spørsmål 7)
           tips: "Kommentarer på avvik er skjult. Medisinromsansvarlig og/eller leder kan se dem og saksbehandler avvikene.",
           rekke: [
-            { tekst: "Åpne den andre fanen. [AVKLARES: navnet på fanen, og hva den viser (nylig historikk? hvor langt tilbake?)]" },
+            { tekst: "Åpne den andre fanen." },
             { kode: "PROD-SOBRIL-10", tekst: "Søk ved å skanne produktkoden mens du står i en av fanene.", merknad: "Du kan også skrive navnet i søkefeltet, men skanning er tryggest." },
-            { tekst: "Du kan skrive en etterkommentar på alle registreringer. Langtrykk på en registrering, og skriv kommentaren.", merknad: "[AVKLARES: navnet på menyvalget]" }
+            { tekst: "Du kan skrive en etterkommentar på alle registreringer. Langtrykk på en registrering, og skriv kommentaren." },
+            // Fagekspert (kommentar på skjermbilde av steg 2): Etterkassere ligger i langtrykkmenyen på UTTAK til pasient
+            { tekst: "Langtrykk på en registrering med **UTTAK** til pasient, og velg **Etterkassere**. Der skriver du inn restmengden som ble kassert, hvis pasienten likevel ikke fikk hele mengden." }
           ]
         },
         {
@@ -375,7 +376,6 @@ window.KURS = {
       // R2-3: fagekspertene skrev «Overføring til/fra eget lagre». Appen sier «eget underlager»
       tittel: "OVERFØRING til/fra eget underlager",
       knapp: "overfore",
-      utkast: true,
       // R2-26, testdataarket: underlageret heter Test Underlager (opplæring)
       kortTekst: "Medisintrallen skal fylles opp. Overfør 5 stk Oxynorm kaps 5 mg fra Test Medisinrom til Test Underlager. Etterpå fører du 2 stk tilbake til medisinrommet.",
       steg: [
@@ -401,6 +401,19 @@ window.KURS = {
             { kode: "PROD-OXYNORM-5", mengde: 2, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
             { tekst: "Kontroller oppsummeringen, og tæpp ID-kortet for å signere." }
           ]
+        },
+        {
+          // Fagekspert (rød skrift på skjermbilde): nytt steg «Bytt lager». Panelet til høyre skal være tomt («SLETT»),
+          // så steget er et infosteg uten panel
+          type: "info",
+          tittel: "Bytt lager",
+          tekst: "Endre valgt lager fra medisinrom til underlager. Se at noen av knappene på startmenyen blir deaktiverte.",
+          punkter: [
+            "Det er fordi transaksjoner med apoteket skal skje til og fra medisinrom, ikke til og fra underlager.",
+            "Utlån og innlån må også skje fra medisinrom, ikke fra underlager.",
+            "Se også at underlageret bare har et begrenset utvalg av de mest brukte legemidlene."
+          ],
+          tips: "Bytt tilbake til hovedlageret, **Test Medisinrom (opplæring)**."
         }
       ]
     },
@@ -412,7 +425,6 @@ window.KURS = {
       eyebrow: "Case 7",
       tittel: "KASSERE og ETTERKASSERE",   // R2-3
       knapp: "kassere",
-      utkast: true,
       kortTekst: "Du mister en Sobril 10 mg på gulvet. Denne må kasseres.",   // R2-27
       steg: [
         {
@@ -434,12 +446,17 @@ window.KURS = {
           tips: "Gjelder det flere doser A- og B-preparater, skal de returneres til apoteket, ikke kasseres lokalt."
         },
         {
-          // R2-3: ETTERKASSERE er nytt i tittelen. Innholdet venter på svar (README, spørsmål 9)
+          // R2-3: ETTERKASSERE er nytt i tittelen. Besvart av fagekspert (README, spørsmål 9):
+          // langtrykk på et kort med UTTAK til pasient, velg Etterkassere, skriv inn kassert restmengde.
           // Testdataarket fra appen: Oxycodone Hameln inj (PROD-OXYCODONE-INJ) er lagt inn for å øve ETTERKASSASJON
-          // (hovedregel for flytende: 2 ml til én pasient). Kan bli en registrer-rad når fremgangsmåten er avklart
+          // (hovedregel for flytende: 2 ml til én pasient). Kan bli en registrer-rad med et UTTAK først
           type: "info",
           tittel: "Når bruker du ETTERKASSERE?",
-          tekst: "[AVKLARES: når brukes ETTERKASSERE, og hvor i appen? Er det kassasjon som er knyttet til en registrering du allerede har gjort, for eksempel resten av en ampulle etter UTTAK?]"
+          tekst: "ETTERKASSERE bruker du når pasienten likevel ikke fikk hele mengden du tok ut. Da kasserer du resten på selve registreringen, ikke med KASSERE.",
+          punkter: [
+            "Langtrykk på registreringen med **UTTAK** til pasient, og velg **Etterkassere**.",
+            "Skriv inn restmengden som ble kassert."
+          ]
         }
       ]
     },
@@ -451,7 +468,6 @@ window.KURS = {
       eyebrow: "Case 8",
       tittel: "LÅN til/fra annen enhet",   // R2-3
       knapp: "lan",
-      utkast: true,
       kortTekst: "En sykepleier fra naboposten mangler Oxycodone Hameln inj 10 mg/ml. Lån ut 2 stk til TEST Medisinrom 2.",
       steg: [
         {
@@ -473,7 +489,7 @@ window.KURS = {
           rekke: [
             { tekst: "Trykk på **LÅN** til/fra annen enhet." },
             { kode: "PROD-OXYCODONE-INJ", mengde: 2, enhet: "stk", tekst: "Skann produktkoden, og skriv inn mengden." },
-            { kode: "LAGER-02", tekst: "Skann lagerkoden til mottakeren.", merknad: "[AVKLARES: Opplæringsmodus har bare Test Medisinrom og Test Underlager. Hvilken lagerkode skal skannes som mottaker?]" },
+            { kode: "LAGER-02", tekst: "Skann lagerkoden til mottakeren." },
             { tekst: "LÅN er en rød knapp. Du og den som låner, signerer begge med en gang. I Opplæringsmodus tæpper du ditt eget kort **to ganger**. Andre gang signerer en testkollega." }
           ]
         },
@@ -484,7 +500,7 @@ window.KURS = {
           punkter: [
             "Du som låner ut, signerer bare for selve utlånet og din egen beholdning.",
             "Den som låner inn, signerer sammen med deg ved overleveringen.",
-            "En tredje bruker dobbeltsignerer INNLÅNET på mottakerens lager. [AVKLARES: er det en kollega på mottakeravdelingen?]"
+            "En tredje bruker dobbeltsignerer INNLÅNET på mottakerens lager."
           ],
           tips: "Signeringsoppgaven for INNLÅN lages på mottakerens lager."   // R2-31
         }
@@ -498,7 +514,6 @@ window.KURS = {
       eyebrow: "Case 9",
       tittel: "KONTROLL av beholdning",
       knapp: "kontroll",
-      utkast: true,
       kortTekst: "Rutinekontroll av fentanylplaster. Tell beholdningen, sjekk holdbarheten og registrer KONTROLL.",
       steg: [
         {
@@ -532,24 +547,11 @@ window.KURS = {
           tekst: "Tellingen stemmer ikke med beholdningen i appen. Hva gjør du?",
           alternativer: ["Registrerer et avvik med årsak og kommentar", "Retter tallet uten kommentar", "Venter til neste kontroll"],
           fasit: "Registrerer et avvik med årsak og kommentar",
-          forklaring: "Som i Case 2: korriger beholdningen og registrer avviket med sannsynlig årsak og en kommentar. [AVKLARES: fremgangsmåte ved avvik under KONTROLL]"
+          forklaring: "Som i Case 2: korriger beholdningen og registrer avviket med sannsynlig årsak og en kommentar."
         }
       ]
     },
 
-    /* ───────────────────────── M11b · TIPS ───────────────────────── */
-    // R2-3: tiende kort i del B. Fagekspertene har bare skrevet «Viktig info».
-    {
-      id: "tips",
-      nr: "M11b",
-      eyebrow: "Tips",
-      tittel: "Viktig info",
-      utkast: true,
-      kortTekst: "[AVKLARES: hva skal stå i TIPS? Fagekspertene har bare skrevet «Viktig info»]",
-      steg: [
-        { type: "info", tittel: "Viktig info", tekst: "[AVKLARES: innhold]" }
-      ]
-    },
 
     /* ───────────────────────── M12 ───────────────────────── */
     {
@@ -564,20 +566,33 @@ window.KURS = {
           tittel: "Skann det du sikter på",
           tekst: "Kameraet kan lett fange opp andre produktkoder og fødselsnumre enn det du siktet mot.",
           punkter: [
-            // R2-2: fagekspertene anbefaler å skanne hele veien
-            "Skann preparatet hele veien. Da er du sikker på at du får riktig preparat. Velg fra manuell liste bare hvis koden mangler eller ikke kan skannes.",
-            "Beste skanneavstand er ca. 20 cm.",
-            "Glinsende emballasje kan gi refleks. Endre vinkelen litt på det du skanner."
+            // R2-2: fagekspertens tekst (skjermbilde med rød tekst, des. 2026)
+            "Skanning er sikrest og går fortest. Hvis mulig bør du skanne produktkoden fra akkurat det legemidlet som skal brukes, fremfor å velge manuelt fra listen.",
+            "Bare hvis produktkoden mangler eller ikke kan skannes, skal du velge fra listen. Vis da aktsomhet, fordi navnelikhet gir fare for forveksling.",
+            "Pasient-ID bør også som hovedregel skannes med kode, fordi mobiltelefonens tekstgjenkjenning lett feiltolker tall når telefonen er i bevegelse."
           ]
         },
         {
           type: "info",
           tittel: "Hvis appen henger",
-          tekst: "Løsningen er den samme som i andre apper: start appen på nytt.",
+          // Fagekspertens tekst (des. 2026): sjekk dette først ved trøbbel
+          tekst: "Sjekk dette først ved trøbbel med NarKontroll-appen: avslutt og start appen på nytt.",
           punkter: [
-            "Dra sakte opp fra bunnen av skjermen.",
+            "Sveip sakte opp fra bunnen av skjermen.",
             "Sveip forhåndsvisningen av appen oppover, slik at den forsvinner.",
             "Start appen på nytt."
+          ]
+        },
+        {
+          type: "info",
+          tittel: "Hjelper ikke omstart?",
+          tekst: "Sjekk videre:",
+          punkter: [
+            "Har andre apper med samme innloggingsløsning nettverksforbindelse?",
+            "Sett mobilen i flymodus noen sekunder.",
+            "Skru av wifi, slik at mobilen må bruke mobildata.",
+            "Start hele mobilen på nytt.",
+            "Sjekk om tilsvarende mobiler har samme problem."
           ]
         },
         {
@@ -588,14 +603,20 @@ window.KURS = {
         {
           type: "obs",
           tittel: "Nødrutine",
-          tekst: "Virker ikke NarKontroll-appen, fører du regnskapet på papir."
+          // Fagekspertens tekst (des. 2026)
+          tekst: "Anbefalt nødløsning er at en lageransvarlig med tilgang til NarKontroll-portalen printer ut oppdaterte «Nødskjema ved nedetid».",
+          punkter: [
+            "Skjemaet brukes ved varslet nedetid, og den første timen ved uventet eller plutselig nedetid.",
+            "Varer nedetiden over 60 minutter, bytter dere til enkeltvis skjema per legemiddel.",
+            "Når nedetiden er over, etterregistreres alt i NarKontroll-appen. Skriv en kommentar på hver etterregistrering (på snakkeboblen): «Etterregistrert, fra kl. [klokkeslett], [brukernavn]». Brukernavnet er til kollegaen som signerte på papirskjemaet."
+          ]
         },
         {
           type: "sporsmal",
-          tekst: "NarKontroll virker ikke. Hva er nødrutinen?",
-          alternativer: ["Vente til appen virker igjen", "Føre regnskapet på papir", "Registrere uttaket i kurven"],
-          fasit: "Føre regnskapet på papir",
-          forklaring: "Nødrutinen er å føre regnskapet på papir."
+          tekst: "NarKontroll er nede. Hva gjør du?",
+          alternativer: ["Venter til appen virker igjen", "Fører registreringene på «Nødskjema ved nedetid»", "Registrerer uttaket i kurven"],
+          fasit: "Fører registreringene på «Nødskjema ved nedetid»",
+          forklaring: "Ved nedetid brukes «Nødskjema ved nedetid». Når appen virker igjen, etterregistreres alt i NarKontroll-appen med en kommentar."
         }
       ]
     },
@@ -611,7 +632,8 @@ window.KURS = {
         {
           type: "instruks",
           tittel: "Logg inn med ekte bruker",   // R2-39
-          tekst: "Trykk **Avslutt** i den oransje stripen på forsiden. Alt du registrerte i opplæringen, nullstilles. Logg så inn i appen med ditt ekte brukernavn og passord. Tilgangen kontrolleres, og du får opp hovedmenyen."
+          tekst: "Trykk **Avslutt** i den oransje stripen på forsiden. Alt du registrerte i opplæringen, nullstilles. Logg så inn i appen med ditt ekte brukernavn og passord. Tilgangen kontrolleres, og du får opp hovedmenyen.",
+          tips: "Du er velkommen til å øve mer i TEST-lager i produksjonsbasen, hvis du for eksempel vil simulere med ekte produktkoder. TEST-lagrene er låst til testpasient Line Danser av hensyn til personvern."
         },
         {
           type: "info",
@@ -621,7 +643,7 @@ window.KURS = {
       ]
     },
 
-    /* ───────────────────────── Del D · Valgfrie moduler ─────────────────────────
+    /* ───────────────────────── Del C · Valgfrie moduler ─────────────────────────
        R2-3, R2-41–45: fem kort i hovedmenyen (lysbilde 3). Lysbilde 41–45 har stikkord uten
        overskrift, så koblingen mellom lysbilde og kort er en tolkning [spørsmål 2 i Endringer/README.md]:
          Akuttvogn            ← lysbilde 42 (etterfylle etter bruk vs. etter datoutløp)
@@ -637,18 +659,15 @@ window.KURS = {
       eyebrow: "Valgfri",
       tittel: "Akuttvogn",
       valgfri: true,
-      utkast: true,
       kortTekst: "Akuttvognen etterfylles etter bruk til pasient og når holdbarheten er utløpt. Her ser du forskjellen.",
       steg: [
         {
           type: "info",
-          tittel: "Etterfylle akuttvognen",
-          tekst: "Du etterfyller akuttvognen i to situasjoner:",
+          tittel: "Hvordan dokumentere etterfylling av akuttvogn: To ulike årsaker",
           punkter: [
-            "Etterfylle etter bruk til pasient",
-            "Etterfylle etter at holdbarheten er utløpt"
-          ],
-          tips: "[AVKLARES: hvilke knapper i appen brukes, og hva er forskjellen i registreringen?]"
+            "**Etterfylle etter bruk til pasient:** Fra hovedlageret registrerer du «UTTAK til pasient» med pasient-ID på den som fikk legemidlet. Legg til kommentar: «Akuttvogn etterfylling», «Akuttvogn anbrutt, ikke gitt» eller lignende.",
+            "**Etterfylle grunnet holdbarhetsutløp:** Fra hovedlageret registrerer du KASSASJON eller RETUR til APOTEKET i henhold til lokale rutiner."
+          ]
         }
       ]
     },
@@ -659,23 +678,22 @@ window.KURS = {
       eyebrow: "Valgfri",
       tittel: "Rette opp feil",
       valgfri: true,
-      utkast: true,
       kortTekst: "Feil i regnskapet skal rettes, ikke skjules. Her ser du hvorfor, og hvordan du unngår dem.",
       steg: [
         {
           type: "info",
           tittel: "Ikke dekk over andres feil",
-          tekst: "Har en kollega glemt å registrere noe, skal det rapporteres. Det er ikke angiveri. Det sørger for at regnskapet stemmer. [AVKLARES: tekst]"
+          tekst: "Har en kollega glemt å registrere noe, skal det rapporteres. Det er ikke angiveri. Det sørger for at regnskapet stemmer."
         },
         {
           type: "info",
           tittel: "MOTTAK må stemme",
-          tekst: "Registrer mottak fra apoteket nøyaktig. Tallene brukes i månedsrapporten, og de blir bare riktige hvis MOTTAK stemmer. [AVKLARES: tekst]"
+          tekst: "Registrer mottak fra apoteket nøyaktig. Tallene brukes i månedsrapporten, og de blir bare riktige hvis MOTTAK stemmer."
         },
         {
           type: "info",
           tittel: "Dokumenter i sanntid",
-          tekst: "Registrer i appen når du tar ut, legger tilbake eller mottar, ikke etterpå. [AVKLARES: tekst om sanntid vs. etterregistrering]"
+          tekst: "Registrer i appen når du tar ut, legger tilbake eller mottar, ikke etterpå."
         }
       ]
     },
@@ -686,13 +704,18 @@ window.KURS = {
       eyebrow: "Valgfri",
       tittel: "Glemmekort",
       valgfri: true,
-      utkast: true,
-      kortTekst: "[AVKLARES: når brukes glemmekort?]",
+      kortTekst: "Har du glemt ansattkortet ditt, kan du bruke et glemmekort som midlertidig kort de neste 12 timene.",
       steg: [
         {
           type: "info",
           tittel: "Nullstille eget ansattkort",
-          tekst: "[AVKLARES: fremgangsmåte]"
+          tekst: "Hvis du har glemt ditt eget ansatt ID-kort, kan du legge inn et glemmekort som ditt midlertidige kort for de kommende 12 timene:",
+          punkter: [
+            "Logg inn som vanlig, klikk på ditt eget navn (**Profil**), klikk **Nullstill eget ansattkort**, og **Bekreft**.",
+            "Logg inn som vanlig på nytt, og du blir bedt om å tæppe glemmekortet som ditt midlertidige ansattkort.",
+            "Om nødvendig gjenta på neste vakt."
+          ],
+          tips: "Når du igjen holder ditt eget ansattkort, må du gjenta prosessen og logge inn på nytt."
         }
       ]
     },
@@ -703,10 +726,27 @@ window.KURS = {
       eyebrow: "Valgfri",
       tittel: "Kjekt å vite",
       valgfri: true,
-      utkast: true,
-      kortTekst: "[AVKLARES: innhold]",
+      kortTekst: "Hvor NarKontroll driftes, hva NarKontroll-portalen er, og noen detaljer i appen som er nyttige å kjenne til.",
       steg: [
-        { type: "info", tittel: "Kjekt å vite", tekst: "[AVKLARES: innhold]" }
+        {
+          type: "info",
+          tittel: "Mer enn en mobilapp",
+          tekst: "For de teknisk interesserte: NarKontroll bor i Sykehuspartners skyløsning HSØ Almen Sky og driftes av Azure fra Microsoft.",
+          punkter: [
+            "NarKontroll er ikke bare en mobilapp. I et webgrensesnitt kalt **NarKontroll-portalen** får ledere og/eller lageransvarlige full oversikt, med rapporter og filtrering av registreringene.",
+            "Apotekansatte, kontrollører og forvaltere jobber også med kontrollvirksomhet i NarKontroll-portalen."
+          ]
+        },
+        {
+          type: "info",
+          tittel: "Detaljer i appen",
+          punkter: [
+            "Hvis du glemmer å fullføre en påbegynt registrering, varsler appen etter kort tid.",
+            "En stjerne (*) etter legemiddelnavnet betyr at enhetsmengden er overstyrt. Eksempel: «Metadon DNE mikst oppl 50 mg/flaske *» er 1 stk.",
+            "Det er eget regnskap for alle legemidler med unike navn eller unike styrker/mengder. Synonympreparatene «Zopiclone tab 7,5 mg» og «Imovane tab 7,5 mg» har for eksempel hvert sitt regnskap.",
+            "Det samme gjelder «Oxycodone Hameln inj/inf, oppl 10 mg/ml (1)» og «Oxycodone Hameln inj/inf, oppl 10 mg/ml (2)»."
+          ]
+        }
       ]
     },
 
@@ -716,14 +756,12 @@ window.KURS = {
       eyebrow: "Valgfri",
       tittel: "Bidra til forbedring",
       valgfri: true,
-      utkast: true,
       kortTekst: "Har du funnet en feil, eller har du et forslag? Si fra, så blir appen bedre.",
       steg: [
         {
           type: "info",
           tittel: "Si fra om feil og forslag",
-          tekst: "Send feil og forslag til **narkontroll@so-hf.no**. Du kan sende direkte fra appen eller på e-post.",
-          tips: "[AVKLARES: hvor i appen?]"
+          tekst: "Send feil og forslag til **narkontroll@so-hf.no**. Du kan sende direkte fra appen eller på e-post."
         }
       ]
     }

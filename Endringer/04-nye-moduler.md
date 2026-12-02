@@ -72,8 +72,8 @@ holder. Eksempler:
 - **Rette opp feil** (`d-rette-opp-feil`): steg «Ikke dekk over andres feil» (rapporter forglemmelser,
   det er ikke angiveri), steg «MOTTAK må stemme» (riktig tall i månedsrapporten), steg «Dokumenter i
   sanntid» (sanntid vs. etterregistrering). Hvert steg `[AVKLARES: tekst]`.
-- **Glemmekort** (`d-glemmekort`): steg «Nullstille eget ansattkort». `[AVKLARES: fremgangsmåte]`
-- **Kjekt å vite** (`d-kjekt-a-vite`): ett steg med `[AVKLARES: innhold]`.
+- **Glemmekort** (`d-glemmekort`): steg «Nullstille eget ansattkort». Fremgangsmåte fra fageksperten lagt inn (tre punkter og tips om å gjenta prosessen med eget kort).
+- **Kjekt å vite** (`d-kjekt-a-vite`): to steg med innhold fra fageksperten: «Mer enn en mobilapp» (drift og NarKontroll-portalen) og «Detaljer i appen» (varsel, stjernemerking, eget regnskap per legemiddel).
 - **Bidra til forbedring** (`d-forbedring`): steg «Si fra om feil og forslag» med tekst om at
   forslag sendes til **narkontroll@so-hf.no**, direkte fra appen eller på e-post.
   `[AVKLARES: hvor i appen?]`

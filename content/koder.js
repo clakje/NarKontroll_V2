@@ -18,7 +18,7 @@ window.KODER = {
   // Lager og underlager. QR-koden inneholder lager-ID-en (UUID) fra testdataarket
   "LAGER-01":      { type: "lager", navn: "Test Medisinrom (opplæring)", payload: "0BD56877-0926-4DF7-8C0E-AC7A39CB8FA0" },
   "UNDERLAGER-01": { type: "lager", navn: "Test Underlager (opplæring)", payload: "0BD56877-0926-4DF7-8C0E-AC7A39CB8FB1" },
-  // Opplæringsmodus har ikke noe annet medisinrom. Brukes som mottaker ved LÅN i Case 8 (AVKLARES der)
+  // Opplæringsmodus har ikke noe annet medisinrom. Brukes som mottaker ved LÅN i Case 8
   "LAGER-02":      { type: "lager", navn: "TEST Medisinrom 2 (nabopost)", payload: "NKDUMMY:LAGER:TEST-MEDISINROM-2", dummy: true },
 
   // Testpasienter (fiktive fødselsnumre)

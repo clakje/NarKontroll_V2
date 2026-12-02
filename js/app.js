@@ -66,7 +66,7 @@
   var visning = "meny";      // "meny" eller "modul"
   var nyligFerdig = null;    // modul-ID som hovedmenyen gratulerer med
   // Utformingen av hovedmenyen: "kort" (rutenett, del A–D under hverandre) eller "liste" (lister i kort,
-  // fremdriften øverst til høyre og del D i egen kolonne). Valget huskes bare i denne nettleseren.
+  // fremdriften øverst til høyre). Valget huskes bare i denne nettleseren.
   var MENYUTFORMINGER = [["kort", "Kort", "i-rutenett"], ["liste", "Liste", "i-liste"]];
   var menyUtforming = "kort";
   var dev = false;
@@ -419,7 +419,6 @@
     h += '<div class="modul-topp' + (knapp ? " modul-topp--case" : "") + '"><div class="eyebrow-rad">';
     if (!caseIHistorie) h += '<span class="eyebrow">' + esc(mod.eyebrow) + "</span>";
     if (knapp) h += '<span class="appmerke" style="--f:' + knapp.farge + '">' + esc(knapp.merke) + "</span>";
-    if (mod.utkast) h += '<span class="merkelapp">Utkast, ikke faglig godkjent</span>';
     h += '</div><h1 class="modul-tittel' + (knapp ? " sr" : "") + '" id="modul-tittel">' + fmt(mod.tittel) + "</h1></div>";
 
     if (caseIHistorie) {
@@ -443,7 +442,8 @@
       h += sporsmalHtml(st);
     } else {
       h += '<article class="stegkort inn" id="steg" tabindex="-1" data-type="' + st.type + '" aria-labelledby="steg-tittel">' + teller;
-      h += '<p class="stegtype">' + ikon(t.ikon) + esc(t.etikett) + "</p>";
+      // Infosteg har ingen typeetikett («Godt å vite»). Tittelen står alene
+      if (st.type !== "info") h += '<p class="stegtype">' + ikon(t.ikon) + esc(t.etikett) + "</p>";
       if (st.tittel) {
         h += '<h2 class="stegtittel" id="steg-tittel">' + fmt(st.tittel) + "</h2>";
         if (st.tekst) h += '<p class="stegtekst">' + fmt(st.tekst) + "</p>";
@@ -456,10 +456,6 @@
     h += "</article>";
 
     h += navradHtml(st);
-
-    var modus = SCORM.modus;
-    h += '<p class="status-linje"><span class="status-prikk" data-modus="' + modus + '" aria-hidden="true"></span>' +
-      (modus === "lms" ? "Fremdriften lagres i LMS." : "Lokal testmodus: fremdriften lagres bare i denne nettleseren.") + "</p>";
 
     h += "</section>";
     return h;
@@ -528,7 +524,7 @@
   function soneHtml(mod, st) {
     var panel = velgPanel(st);
     var h = '<aside class="sone" aria-label="Skannesone"' + (panel.stille ? " data-stille" : "") + (panel.rekke ? " data-rekke" : "") + ">";
-    h += '<div class="sone-eyebrow"><span class="eyebrow">' + ikon(panel.ikon) + esc(panel.etikett) + "</span>" + (panel.hoyre || "") + "</div>";
+    if (panel.etikett) h += '<div class="sone-eyebrow"><span class="eyebrow">' + ikon(panel.ikon) + esc(panel.etikett) + "</span></div>";
     h += '<div class="sone-innhold inn">' + panel.html + "</div>";
     h += "</aside>";
     return h;
@@ -537,9 +533,7 @@
   function velgPanel(st) {
     var p = st.panel;
     if (st.type === "registrer") {
-      var harKode = (st.rekke || []).some(function (r) { return r.kode; });
-      return { etikett: "Gjør dette i appen", ikon: "i-trykk", rekke: true, html: rekkeHtml(st.rekke || []),
-        hoyre: harKode ? '<span class="sone-hoyre">Skann fra ca. 20 cm</span>' : "" };
+      return { etikett: "Gjør dette i appen", ikon: "i-trykk", rekke: true, html: rekkeHtml(st.rekke || []) };
     }
     if (p && p.type === "fakta") return { etikett: "Til hjelp", ikon: "i-info", html: faktaHtml(p) };
     if (p && p.type === "idkort") return { etikett: "Kontroller ID-kortet", ikon: "i-kort", html: idkortHtml(p.idkort, { kunKort: true, tekst: p.tekst }) };
@@ -553,7 +547,8 @@
     // R2-8: kontrollspørsmål uten eget panel får en rolig flate, så kolonnene står stille
     if (st.type === "sporsmal") return { etikett: "Kontrollspørsmål", ikon: "i-sporsmal", stille: true, html: stilleHtml("i-sporsmal", "Velg ett svar.") };
     if (st.type === "obs") return { etikett: "Obs", ikon: "i-obs", stille: true, html: stilleHtml("i-obs", "Les dette før du går videre.") };
-    return { etikett: "Les og gå videre", ikon: "i-info", stille: true, html: stilleHtml("i-bok", "Ingen skanning i dette steget.") };
+    // Steg uten noe å vise i panelet: tom, rolig flate, så kolonnene står stille
+    return { etikett: "", stille: true, html: "" };
   }
 
   // QR-koden som knapp i utviklermodus (klikk = skannet), ellers som bilde.
@@ -583,7 +578,6 @@
     if (!k) return { etikett: "Mangler kode", ikon: "i-obs", html: stilleHtml("i-obs", "Koden " + st.kode + " finnes ikke i koder.js.") };
     var html = '<div class="sokeramme">' + qrFlateHtml(st.kode) + "</div>" +
       '<div class="qr-etikett"><p class="qr-navn">' + esc(k.navn) + "</p>" + kodeMetaHtml(st.kode) + "</div>";
-    if (!st.tips) html += '<p class="sone-tekst">Hold telefonen ca. 20 cm fra skjermen.</p>';
     if (dev) html += '<span class="dev-hint">' + ikon("i-verktoy") + "Klikk koden for å skanne</span>";
     return { etikett: "Skann med NarKontroll", ikon: "i-qr", html: html };
   }
@@ -744,6 +738,8 @@
 
   function tegnPlassering() {
     var el = $("#plassering-tekst");
+    // Valget Kort | Liste står i toppfeltet, og bare på hovedmenyen
+    $("#topp-utforming").innerHTML = visning === "meny" ? utformingsvalgHtml() : "";
     if (visning === "meny") { el.innerHTML = ""; return; }
     var m = modul();
     el.innerHTML = '<span class="sr">Du er i </span><strong>' + esc(m.eyebrow) + "</strong> · " + esc(ren(m.tittel));
@@ -760,7 +756,8 @@
 
     h += menyHodeHtml();
 
-    // R2-3: «Obligatoriske moduler» over del A–C og «Valgfrie moduler» over del D. Gruppene er h3 under dem
+    // R2-3: «Obligatoriske moduler» over del A–B og D, «Valgfrie moduler» over del C (nest sist).
+    // Overskriften gjentas når gruppetypen skifter. Gruppene er h3 under dem
     var deler = hm.deler || {}, forrigeDel = null;
     grupper().forEach(function (g, gi) {
       var ferdige = g.moduler.filter(function (i) { return tilstand.ferdig[MODULER[i].id]; }).length;
@@ -778,12 +775,11 @@
     return h + fremdriftHtml() + "</section>";
   }
 
-  // Tittelen med valget av utforming ved siden av, og ingressen under. Felles for begge utformingene
+  // Tittelen og ingressen under. Felles for begge utformingene. Valget av utforming står i toppfeltet
   function menyHodeHtml() {
     var hm = KURS.hovedmeny || {};
     var avsnitt = [].concat(hm.ingress || []);
-    return '<div class="meny-hode"><div class="meny-tittelrad"><h1 class="meny-tittel" id="meny-tittel" tabindex="-1">' + fmt(hm.tittel || KURS.tittel) + "</h1>" +
-      utformingsvalgHtml() + "</div>" +
+    return '<div class="meny-hode"><div class="meny-tittelrad"><h1 class="meny-tittel" id="meny-tittel" tabindex="-1">' + fmt(hm.tittel || KURS.tittel) + "</h1></div>" +
       (avsnitt.length ? '<div class="meny-ingress">' + avsnitt.map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("") + "</div>" : "") + "</div>";
   }
 
@@ -816,10 +812,6 @@
     return "Din fremdrift";
   }
 
-  function lagringHtml() {
-    return '<span class="fremdrift-lagring"><span class="status-prikk" data-modus="' + SCORM.modus + '" aria-hidden="true"></span>' +
-      (SCORM.modus === "lms" ? "Fremdriften lagres i LMS." : "Lokal testmodus: fremdriften lagres bare i denne nettleseren.") + "</span>";
-  }
 
   // Smal linje nederst: gratulasjon eller status, fremdriften, hvor den lagres, og én knapp videre
   function fremdriftHtml() {
@@ -835,7 +827,7 @@
       knapp = '<button class="knapp knapp-primar" type="button" data-gaa="' + neste + '"><span>' + esc(verb === "Start kurset" ? verb : verb + ": " + modulNavn(m)) + "</span>" + ikon("i-neste") + "</button>";
     }
 
-    meta += "</span>" + lagringHtml();
+    meta += "</span>";
 
     var spor = "";
     OBLIGATORISKE.forEach(function (m) { spor += "<span" + (tilstand.ferdig[m.id] ? " data-ferdig" : "") + "></span>"; });
@@ -863,7 +855,7 @@
       (anbefalt ? " data-anbefalt" : "") +
       ' aria-labelledby="' + id + "-e " + id + "-t " + id + '-s">' +
       '<span class="modulkort-topp"><span class="eyebrow" id="' + id + '-e">' + esc(m.eyebrow) + "</span>" +
-      (m.utkast ? '<span class="merkelapp">Utkast</span>' : "") + status + "</span>" +
+      status + "</span>" +
       '<span class="modulkort-tittel" id="' + id + '-t">' + fmt(m.kortTittel || m.tittel) + "</span>" +
       '<span class="sr" id="' + id + '-s">. ' + esc(st.tekst) + (anbefalt ? ", anbefalt neste" : "") + ". " + esc(st.handling) + "</span>" +
       "</button></li>";
@@ -871,23 +863,23 @@
 
   /* ───────────── Hovedmenyen som liste ───────────── */
 
-  // Alternativ utforming: del A–C som lister i hvert sitt kort, fremdriften med knappen videre øverst
-  // til høyre, og del D i egen kolonne under den. Ruller på lave skjermer.
+  // Alternativ utforming: del A–D som lister i hvert sitt kort i samme rekkefølge som kortvisningen,
+  // og fremdriften med knappen videre øverst til høyre. Ruller på lave skjermer.
   function menyListeHtml() {
     var deler = (KURS.hovedmeny || {}).deler || {};
-    var obligatoriske = "", valgfrie = "";
+    var grupperHtml = "", forrigeDel = null;
     grupper().forEach(function (g, gi) {
-      if (g.valgfri) valgfrie += listegruppeHtml(g, gi);
-      else obligatoriske += listegruppeHtml(g, gi);
+      // Overskriftene «Obligatoriske moduler» og «Valgfrie moduler» er bare for skjermleseren her
+      var del = g.valgfri ? "valgfri" : "obligatorisk";
+      if (del !== forrigeDel && deler[del]) grupperHtml += '<h2 class="sr">' + esc(deler[del]) + "</h2>";
+      forrigeDel = del;
+      grupperHtml += listegruppeHtml(g, gi);
     });
-    // Overskriftene «Obligatoriske moduler» og «Valgfrie moduler» er bare for skjermleseren her.
-    // To spalter, så del A–C starter rett under ingressen og ikke venter på at fremdriftskortet slutter
+    // To spalter, så del A starter rett under ingressen og ikke venter på at fremdriftskortet slutter
     return '<section class="meny meny--liste" aria-labelledby="meny-tittel">' +
       '<div class="meny-spalte">' + menyHodeHtml() +
-      '<div class="meny-kolonne">' + (deler.obligatorisk ? '<h2 class="sr">' + esc(deler.obligatorisk) + "</h2>" : "") + obligatoriske + "</div></div>" +
-      '<div class="meny-spalte meny-spalte--side">' + fremdriftKortHtml() +
-      (valgfrie ? '<div class="meny-kolonne meny-kolonne--side">' + (deler.valgfri ? '<h2 class="sr">' + esc(deler.valgfri) + "</h2>" : "") + valgfrie + "</div>" : "") +
-      "</div></section>";
+      '<div class="meny-kolonne">' + grupperHtml + "</div></div>" +
+      '<div class="meny-spalte meny-spalte--side">' + fremdriftKortHtml() + "</div></section>";
   }
 
   // Kortet øverst til høyre: status, hvor mange obligatoriske som er fullført, og én knapp videre
@@ -904,7 +896,7 @@
       '<div class="fremdrift-kort-topp"><h2 id="meny-fremdrift-tittel" tabindex="-1">' + (nyligFerdig || alle ? ikon("i-sjekk") : "") + esc(fremdriftTittel(ferdige, alle, neste)) + "</h2>" +
       '<p class="fremdrift-kort-tall"><strong>' + ferdige + "</strong> av " + n + " obligatoriske</p></div>" +
       '<div class="fremdrift-linje" aria-hidden="true"><span style="width:' + Math.round((ferdige / n) * 100) + '%"></span></div>' +
-      knapp + "<p>" + lagringHtml() + "</p></div>";
+      knapp + "</div>";
   }
 
   function listegruppeHtml(g, gi) {
@@ -1062,7 +1054,7 @@
     if (apen) serie += "</div>";
 
     return '<section class="ark-side"' + (knapp ? ' style="--f:' + knapp.farge + '"' : "") + ">" +
-      '<header class="ark-hode"><div><p class="eyebrow">NarKontroll opplæring · Case-ark' + (m.utkast ? ' <span class="merkelapp">Utkast, ikke faglig godkjent</span>' : "") + "</p>" +
+      '<header class="ark-hode"><div><p class="eyebrow">NarKontroll opplæring · Case-ark</p>' +
       "<h1>" + esc(m.eyebrow + ": " + ren(m.tittel)) + "</h1></div>" +
       '<svg style="width:14mm;height:14mm" aria-hidden="true"><use href="#nk-mark"/></svg></header>' +
       // R2-7: M0 har ingen situasjon (kortTekst)
@@ -1133,7 +1125,7 @@
         return '<option value="' + i + '"' + (i === tilstand.s ? " selected" : "") + ">" + (i + 1) + " · " + esc(s.type + ": " + ren(s.tittel || s.tekst).slice(0, 48)) + "</option>";
       }).join("") + "</select></label>" +
       '<div class="dev-rad"><button class="dev-knapp" type="button" data-dev="nullstill">Nullstill fremdrift</button>' +
-      '<button class="dev-knapp" type="button" data-dev="fullfor-obl">Merk A–C fullført</button>' +
+      '<button class="dev-knapp" type="button" data-dev="fullfor-obl">Merk A, B og D fullført</button>' +
       '<button class="dev-knapp" type="button" data-dev="fullfor">Merk alle fullført</button></div>' +
       '<div class="dev-rad"><button class="dev-knapp" type="button" data-dev="skjermer">Skjermbilder (' + Object.keys(SKJERMER).length + ")</button>" +
       '<button class="dev-knapp" type="button" data-dev="avklares">AVKLARES (' + avklares.length + ")</button>" +

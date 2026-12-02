@@ -88,7 +88,7 @@ med det de teller. Kurset viser ingen bilder av appen.
 
 Målet er 15–20 minutter for del A–C. M0 sier ca. 20 minutter. Det må måles med en testperson.
 
-M0 og Case 1–4 bygger på manus. Case 5–9, TIPS og del D er merket **Utkast, ikke faglig godkjent**.
+Innholdet i kurset er gjennomgått og godkjent av fagekspertene.
 
 ## Testkoder fra Opplæringsmodus
 
@@ -179,7 +179,7 @@ Designet er laget med skillen `apple-design` (HIG som grunnlag, WCAG 2.1 AA som 
   700 brukes på struktur (sidetittel, delene), 600 på kort, etiketter og knapper, og 400 på tekst. Bare
   «Obligatoriske moduler» og «Valgfrie moduler» står med store bokstaver. «Case 1» på kortet står i vanlig
   skrift og grått, så tittelen er det som leses. Bryteren **Kort | Liste** er en nøytral segmentkontroll.
-  Farge er spart til status (grønn = fullført, gul = utkast) og det som er anbefalt neste (teal).
+  Farge er spart til status (grønn = fullført) og det som er anbefalt neste (teal).
 - **Signaturelementet** er skannesonen: en rolig mintflate med QR-kodene, som kamerarammen i appen.
   Resten av siden er stille.
 - **Farger** fra logoen: teal `#186F7B` (5,8:1 på hvitt) og mint `#79E3E0` (flater og markering).
